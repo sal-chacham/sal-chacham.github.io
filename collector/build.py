@@ -23,6 +23,7 @@ from lxml import etree
 sys.path.insert(0, os.path.dirname(__file__))
 from chains import CHAINS, SUBCHAIN_SPLITS  # noqa: E402
 from categories import categorize, CATEGORIES  # noqa: E402
+from cities import resolve_city, normalize as norm_city_name  # noqa: E402
 
 FOLDERS = {
     "shufersal": ["Shufersal"],
@@ -112,22 +113,6 @@ def norm_code(code, item_type, chain, name=None):
     return code
 
 
-CITY_FIX = {
-    "תל אביב יפו": "תל אביב", "תל אביב - יפו": "תל אביב", "תל-אביב": "תל אביב", "תל אביב-יפו": "תל אביב",
-    "ת\"א": "תל אביב", "ירושלים ": "ירושלים", "פתח תקוה": "פתח תקווה", "קרית גת": "קריית גת",
-    "קרית אתא": "קריית אתא", "קרית ביאליק": "קריית ביאליק", "קרית מוצקין": "קריית מוצקין",
-    "קרית שמונה": "קריית שמונה", "קרית ים": "קריית ים", "קרית אונו": "קריית אונו", "קרית מלאכי": "קריית מלאכי",
-    "נהריה": "נהרייה", "הרצליה ": "הרצליה",
-}
-
-
-def norm_city(city):
-    city = re.sub(r"\s+", " ", (city or "").strip().strip("-"))
-    if not city or city.isdigit() or city in ("0", "לא ידוע", "unknown"):
-        return ""
-    return CITY_FIX.get(city, city)
-
-
 # ---------------------------------------------------------------- file index
 def index_files(dumps, chain):
     """Latest Stores file, and latest PriceFull / PromoFull per store."""
@@ -179,7 +164,7 @@ def read_stores(paths):
             stores[sid] = {
                 "name": f.get("storename", "").strip(),
                 "address": f.get("address", "").strip(),
-                "city": norm_city(f.get("city", "")),
+                "city": resolve_city(f.get("city", ""), f.get("storename", ""), f.get("address", "")),
                 "sub": sub.strip(),
             }
     return stores
@@ -368,7 +353,7 @@ def build(dumps, out, geocache_path):
             mg = write_shared(out, "m", {"promos": promos, "items": pitems}, written) if promos else None
             key = f"{ckey}-{sid}"
             geo = geocache.get(f"{chain}|{s['address']}|{s['city']}") or {}
-            city = s["city"] or geo.get("city", "")
+            city = s["city"] or norm_city_name(geo.get("city", ""))
             date = stamp_date(ppath)
             dates.append(date)
             stores_out.append({
@@ -388,7 +373,7 @@ def build(dumps, out, geocache_path):
         if p["qty"]:
             q = int(p["qty"]) if float(p["qty"]).is_integer() else p["qty"]
             size = f"{q} {p['unit']}".strip()
-        cat_rows.append([code, p["name"], p["brand"], size, amount, base, categorize(p["name"]),
+        cat_rows.append([code, p["name"], p["brand"], size, amount, base, categorize(p["name"], p["brand"]),
                          sorted(product_chains[code]), 1 if p["w"] else 0])
     # products sold by more chains first, then by name
     cat_rows.sort(key=lambda r: (-len(r[7]), r[1]))

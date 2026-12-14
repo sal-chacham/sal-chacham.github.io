@@ -269,27 +269,33 @@ function availability(stores) {
   }
   return av;
 }
-function bestPromo(code, stores) {
-  let best = null;
+// For one product: per chain, the cheapest shelf price and the best deal in the selected branches.
+function chainRows(code, stores) {
+  const by = new Map();
   for (const s of stores) {
     const price = S.priceFiles.get(s.p)?.[code]; if (price == null) continue;
+    let r = by.get(s.c);
+    if (!r) by.set(s.c, r = { c: s.c, min: price, deal: null });
+    if (price < r.min) r.min = price;
     for (const p of promosFor(s, code)) {
-      if (p.k === "info" && !p.t) continue;
-      const q = p.q || 1;
-      const c = promoCost(price, q, p);
-      const unit = c != null ? c / q : price;
-      const score = unit / price;
-      if (!best || score < best.score) best = { p, s, score, count: 0 };
+      if (p.k === "info" || p.x) continue;
+      const q = p.q || 1, cost = promoCost(price, q, p);
+      if (cost == null || cost / q >= price - 0.004) continue;
+      const unit = cost / q;
+      if (!r.deal || unit < r.deal.unit) r.deal = { unit, p, s };
     }
   }
-  if (best) best.count = stores.reduce((acc, s) => acc + (promosFor(s, code).length ? 1 : 0), 0);
-  return best;
+  return [...by.values()].sort((a, b) => Math.min(a.min, a.deal?.unit ?? 1e9) - Math.min(b.min, b.deal?.unit ?? 1e9));
 }
-function promoBox(bp) {
-  if (!bp) return "";
-  const p = bp.p;
-  return `<div class="promo"><b>${icon("tag").replace("<svg", '<svg style="width:13px;height:13px;vertical-align:-2px"')} ${esc(p.t || "מבצע")}${p.c ? '<span class="club">מועדון</span>' : ""}</b>
-    <span class="where">${esc(chainName(bp.s.c))} · ${esc(bp.s.n)}${p.e ? ` · עד ${fmtDate(p.e)}` : ""}${bp.count > 1 ? ` · ועוד ${bp.count - 1} סניפים` : ""}</span></div>`;
+function chainTable(rows) {
+  if (!rows.length) return "";
+  const best = Math.min(...rows.map(r => Math.min(r.min, r.deal?.unit ?? 1e9)));
+  return `<div class="ctab">${rows.map(r => {
+    const eff = Math.min(r.min, r.deal?.unit ?? 1e9);
+    return `<div class="crow ${Math.abs(eff - best) < 0.005 ? "win" : ""}"><span class="cn">${chainDot(r.c)}${esc(chainName(r.c))}</span>
+      <span class="cp">${r.deal ? `<s>${ils(r.min)}</s>` : ils(r.min)}</span>
+      ${r.deal ? `<span class="cd" title="${esc(r.deal.p.t)}">✧ ${esc(r.deal.p.t)}${r.deal.p.c ? " · מועדון" : ""}<b>${ils(r.deal.unit)} ליח'</b></span>` : ""}</div>`;
+  }).join("")}</div>`;
 }
 function unitPrice(prod, price) {
   if (!prod.amount || !price) return "";
@@ -299,16 +305,17 @@ function unitPrice(prod, price) {
 function productCard(r, av, stores) {
   const p = P(r), a = av.get(p.code), qty = S.basket[p.code] || 0;
   const cat = S.catalog.cats.find(c => c.id === p.cat);
-  const bp = a?.promoStores ? bestPromo(p.code, stores) : null;
+  const rows = a ? chainRows(p.code, stores) : [];
+  const bp = rows.some(r => r.deal);
   const ctrl = qty
     ? `<span class="stepper"><button data-action="dec" data-code="${esc(p.code)}" aria-label="פחות">−</button><span>${qty}</span><button data-action="inc" data-code="${esc(p.code)}" aria-label="עוד">+</button></span>`
     : `<button class="add" data-action="inc" data-code="${esc(p.code)}" aria-label="הוספה לסל">+</button>`;
   return `<article class="prod">${bp ? '<span class="badge">מבצע בסניף</span>' : ""}
     <div class="img" aria-hidden="true">${cat?.icon || "📦"}</div>
     <div class="brand">${esc(p.brand)}</div><div class="name">${esc(p.name)}</div><div class="size">${esc(p.size)}</div>
-    ${a ? `<div class="from">מחיר מדף החל מ-</div><div class="price-row"><span class="price">${ils(a.min)}</span>${ctrl}</div>
+    ${a ? `<div class="from">הכי זול באזור${bp ? " (כולל מבצע)" : ""}</div><div class="price-row"><span class="price">${ils(Math.min(a.min, ...rows.map(r => r.deal?.unit ?? 1e9)))}</span>${ctrl}</div>
       <div class="unitp">${unitPrice(p, a.min)}</div>` : `<div class="price-row"><span class="na">לא נמכר בסניפים שבחרתם</span>${ctrl}</div>`}
-    ${promoBox(bp)}
+    ${chainTable(rows)}
     ${a ? `<button class="report" data-action="detail" data-code="${esc(p.code)}">מחירים ב-${a.n} סניפים שנטענו ›</button>` : ""}
   </article>`;
 }
