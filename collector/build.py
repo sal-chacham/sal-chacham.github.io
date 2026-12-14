@@ -163,7 +163,7 @@ def read_stores(paths):
             sid = norm_store_id(f["storeid"])
             stores[sid] = {
                 "name": f.get("storename", "").strip(),
-                "address": f.get("address", "").strip(),
+                "address": re.sub(r"(?i)^\s*(unknown|none|null|-)\s*$", "", f.get("address", "") or "").strip(),
                 "city": resolve_city(f.get("city", ""), f.get("storename", ""), f.get("address", "")),
                 "sub": sub.strip(),
             }
