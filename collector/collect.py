@@ -19,13 +19,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 from chains import CHAINS  # noqa: E402
 
 
-def collect(chain_keys, dumps_dir, limit=None, timeout=60 * 60):
+DEFAULT_TYPES = ["STORE_FILE", "PRICE_FULL_FILE", "PROMO_FULL_FILE"]
+
+
+def collect(chain_keys, dumps_dir, limit=None, timeout=60 * 60, file_types=None):
     report = {}
-    file_types = [
-        FileTypesFilters.STORE_FILE.name,
-        FileTypesFilters.PRICE_FULL_FILE.name,
-        FileTypesFilters.PROMO_FULL_FILE.name,
-    ]
+    file_types = [FileTypesFilters[t].name for t in (file_types or DEFAULT_TYPES)]
     for key in chain_keys:
         factory_name = CHAINS[key][0]
         started = time.time()
@@ -53,10 +52,11 @@ def main():
     parser.add_argument("--dumps", default="dumps")
     parser.add_argument("--chains", default=",".join(CHAINS), help="comma separated chain keys")
     parser.add_argument("--limit", type=int, default=None, help="max files per chain (for testing)")
+    parser.add_argument("--types", default=",".join(DEFAULT_TYPES), help="file types, e.g. PROMO_FULL_FILE")
     args = parser.parse_args()
 
     keys = [k for k in args.chains.split(",") if k]
-    report = collect(keys, args.dumps, limit=args.limit)
+    report = collect(keys, args.dumps, limit=args.limit, file_types=args.types.split(","))
     os.makedirs(args.dumps, exist_ok=True)
     with open(os.path.join(args.dumps, "collect_report.json"), "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)

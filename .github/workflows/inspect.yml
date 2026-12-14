@@ -1,0 +1,23 @@
+name: inspect-promo-files
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r collector/requirements.txt
+      - run: python collector/collect.py --dumps d --chains shufersal,ramilevy,osherad,tivtaam,yohananof --limit 2 --types PROMO_FULL_FILE
+      - name: Show the first promotions of each file
+        run: |
+          python - <<'PY'
+          import glob, re
+          for f in sorted(glob.glob("d/*/*"))[:20]:
+              if "status" in f: continue
+              t = open(f, "rb").read().decode("utf-8", "replace")
+              i = t.lower().find("<promotion>")
+              print("=====", f, len(t))
+              print(re.sub(r">\s+<", "><", t[i:i+1600]) if i >= 0 else t[:800])
+          PY
