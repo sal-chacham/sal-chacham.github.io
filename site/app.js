@@ -56,7 +56,7 @@ async function loadBase() {
   if (S.chains) S.chains = S.chains.filter(c => meta.chains[c]);
 }
 // product photos: the chain's own photo by barcode (Rami Levy's image server); a card without one keeps its category icon
-const photoUrl = p => /^\d{8,14}$/.test(p.code) && p.chains.includes("ramilevy") ? `https://img.rami-levy.co.il/product/${p.code}/small.jpg` : "";
+const photoUrl = p => /^\d{8,14}$/.test(p.code) ? `https://img.rami-levy.co.il/product/${p.code}/small.jpg` : "";
 async function loadCatalog() {
   if (S.catalog) return S.catalog;
   if (!loadCatalog.p) loadCatalog.p = getJSON("data/catalog.json").then(c => {
@@ -149,10 +149,13 @@ function route() {
   const view = VIEWS[v] ? v : "home";
   document.querySelectorAll("[data-view]").forEach(a => a.classList.toggle("active", a.dataset.view === view));
   VIEWS[view]();
+  phoneBar();
   window.scrollTo({ top: 0 });
 }
 function updateChrome() {
   $("#basketCount").textContent = basketCount();
+  const mb = $("#mnavCount"); if (mb) { mb.textContent = basketCount(); mb.hidden = !basketCount(); }
+  phoneBar();
   const st = selectedStores();
   const chainsN = new Set(st.map(s => s.c)).size;
   $("#locLabel").textContent = S.cities.length
@@ -185,7 +188,8 @@ function whereCard() {
 function renderHome() {
   const list = S.baskets.length ? `<div class="basket-list">${S.baskets.map((b, i) => `
       <div class="saved"><div><b>${esc(b.name)}</b><div class="small muted">${Object.keys(b.items).length} מוצרים · נשמר ${esc(new Date(b.at).toLocaleDateString("he-IL"))}</div></div>
-      <div><button class="btn btn-primary btn-sm" data-action="open-basket" data-i="${i}">פתיחה והשוואה</button>
+      <div class="saved-act"><button class="btn btn-primary btn-sm" data-action="open-basket" data-i="${i}">פתיחה והשוואה</button>
+      <button class="btn-link" data-action="share-saved" data-i="${i}" aria-label="שיתוף הסל">${icon("link")}</button>
       <button class="btn-link muted" data-action="del-basket" data-i="${i}">${icon("trash")}</button></div></div>`).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">${icon("basket")}<h3>הקנייה השבועית מתחילה כאן</h3><p>בנו סל, שמרו אותו בשם, ובפעם הבאה עדכנו רק את מה שהשתנה.</p></div>`;
   main().innerHTML = `
@@ -301,12 +305,12 @@ function chainRows(code, stores) {
 function chainTable(rows) {
   if (!rows.length) return "";
   const best = Math.min(...rows.map(r => Math.min(r.min, r.deal?.unit ?? 1e9)));
-  return `<div class="ctab">${rows.map(r => {
+  return `<div class="ctab${rows.length > 3 ? " many" : ""}">${rows.map(r => {
     const eff = Math.min(r.min, r.deal?.unit ?? 1e9);
     return `<div class="crow ${Math.abs(eff - best) < 0.005 ? "win" : ""}"><span class="cn">${chainDot(r.c)}${esc(chainName(r.c))}</span>
       <span class="cp">${r.deal ? `<s>${ils(r.min)}</s>` : ils(r.min)}</span>
       ${r.deal ? `<span class="cd" title="${esc(r.deal.p.t)}">✧ ${esc(promoLabel(r.deal.p))}${r.deal.p.c ? " · מועדון" : ""}<b>${ils(r.deal.unit)} ליח'</b></span>` : ""}</div>`;
-  }).join("")}</div>`;
+  }).join("")}${rows.length > 3 ? `<button class="ctab-more" data-action="ctab-more">עוד ${rows.length - 3} רשתות ▾</button>` : ""}</div>`;
 }
 function unitPrice(prod, price) {
   if (!prod.amount || !price) return "";
@@ -365,21 +369,74 @@ function subChips(av) {
     return n ? `<button data-action="sub" data-sub="${esc(label)}" class="${S.sub === label ? "on" : ""}">${esc(label)} <small>${n.toLocaleString("he-IL")}</small></button>` : "";
   }).join("");
 }
+// search: ignore quotes and gershayim (קוטג' = קוטג), dots and dashes are spaces (גב.לבנה),
+// a word ending in ה also matches its construct form in ת (גבינה = גבינת), plus common shop abbreviations
+const normQ = t => " " + String(t || "").toLowerCase().replace(/['"`׳״]/g, "").replace(/[.\-_/\\,+()*]/g, " ").replace(/(\d)(?=[א-ת])/g, "$1 ").replace(/([א-ת])(?=\d)/g, "$1 ").replace(/\s+/g, " ") + " ";
+const ABBR = { "גבינה": [" גב "], "גבינת": [" גב "], "שוקולד": [" שוק "], "תפוחי אדמה": [" תפא "], "בקבוק": [" בקב "], "יחידות": [" יח "] };
+function wordVariants(w) {
+  const v = [w];
+  if (/ה$/.test(w) && w.length > 2) v.push(w.slice(0, -1) + "ת");
+  if (/ת$/.test(w) && w.length > 2) v.push(w.slice(0, -1) + "ה");
+  return v.concat(ABBR[w] || []);
+}
 function filtered(av, noSub) {
-  const q = S.q.trim().toLowerCase();
-  const words = q.split(/\s+/).filter(Boolean);
+  const words = normQ(S.q).trim().split(" ").filter(Boolean);
   let rows = S.catalog.products.filter(r => av.has(r[0]));
-  if (S.cat !== "all") rows = rows.filter(r => r[6] === S.cat);
+  // a search looks in every category, so a word typed while browsing one category still finds the product
+  if (S.cat !== "all" && !words.length) rows = rows.filter(r => r[6] === S.cat);
   if (S.quick === "promo") rows = rows.filter(r => av.get(r[0]).promoStores);
-  const sub = SUBS[S.cat]?.[S.sub];
+  const sub = !words.length && SUBS[S.cat]?.[S.sub];
   if (sub && !noSub) rows = rows.filter(r => subRe(sub).test(r[1]));
-  if (words.length) rows = rows.filter(r => {
-    const hay = (r[1] + " " + r[2] + " " + r[0]).toLowerCase();
-    return words.every(w => hay.includes(w));
-  });
+  if (words.length) {
+    const vs = words.map(wordVariants);
+    rows = rows.filter(r => {
+      const hay = normQ(r[1] + " " + r[2]) + r[0];
+      return vs.every(v => v.some(x => hay.includes(x)));
+    });
+  }
   if (S.sort === "price") rows = rows.slice().sort((a, b) => av.get(a[0]).min - av.get(b[0]).min);
   if (S.sort === "name") rows = rows.slice().sort((a, b) => a[1].localeCompare(b[1], "he"));
   return rows;
+}
+// ------------------------------------------------------------------ sharing a basket by link
+function shareUrl(items, name) {
+  const enc = Object.entries(items).map(([c, n]) => encodeURIComponent(c) + ":" + n).join(",");
+  return `${location.origin}${location.pathname}#share=${enc}${name ? "&name=" + encodeURIComponent(name) : ""}`;
+}
+function shareText(items, name) {
+  const lines = Object.entries(items).map(([c, n]) => `• ${pretty(S.byCode.get(c)?.[1] || c.replace(/^n:/, ""))}${n > 1 ? ` × ${n}` : ""}`);
+  return `🛒 ${name || "רשימת קניות"} (${lines.length} מוצרים)\n${lines.join("\n")}\n\nלפתוח את הסל ולהשוות מחירים בסל חכם:\n${shareUrl(items, name)}`;
+}
+const waLink = (items, name) => "https://wa.me/?text=" + encodeURIComponent(shareText(items, name));
+async function shareBasket(items, name) {
+  if (!Object.keys(items).length) { toast("הסל ריק"); return; }
+  const url = shareUrl(items, name);
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+    try { await navigator.share({ title: name || "הסל שלי", text: shareText(items, name).split("\n\n")[0], url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  navigator.clipboard?.writeText(url).then(() => toast("הקישור לסל הועתק. אפשר להדביק אותו בכל צ'אט"), () => toast("לא הצלחנו להעתיק"));
+}
+// a shared link opens the basket; the basket that was here is kept under "הסלים שלי"
+function receiveShare() {
+  const m = location.hash.match(/^#share=([^&]*)(?:&name=(.*))?$/);
+  if (!m) return false;
+  const items = {};
+  for (const part of m[1].split(",")) {
+    const i = part.lastIndexOf(":"); if (i < 1) continue;
+    const code = decodeURIComponent(part.slice(0, i)), n = Math.max(1, Math.min(99, parseInt(part.slice(i + 1)) || 1));
+    items[code] = n;
+  }
+  const name = m[2] ? decodeURIComponent(m[2]) : "";
+  if (Object.keys(items).length) {
+    const same = JSON.stringify(items) === JSON.stringify(S.basket);
+    if (basketCount() && !same) S.baskets.push({ name: `הסל הקודם (${new Date().toLocaleDateString("he-IL")})`, items: { ...S.basket }, at: Date.now() });
+    S.basket = items;
+    if (name && !S.baskets.some(b => b.name === name)) S.baskets.push({ name, items: { ...items }, at: Date.now() });
+    persist();
+    setTimeout(() => toast(`נטען סל ששותף איתך: ${Object.keys(items).length} מוצרים`), 300);
+  }
+  history.replaceState(null, "", location.pathname + "#compare");
+  return true;
 }
 function basketPanel() {
   const items = Object.entries(S.basket);
@@ -396,7 +453,10 @@ function basketPanel() {
     <div class="basket-f">
       <a class="btn btn-primary" href="#compare" ${items.length ? "" : 'style="opacity:.55;pointer-events:none"'}>מצאו לי את הסל המשתלם ${icon("arrow")}</a>
       <div class="save"><input class="input" id="saveName" placeholder="שם לסל, למשל קנייה שבועית" style="padding:8px 12px"><button class="btn btn-outline btn-sm" data-action="save">שמירה</button></div>
-      <div class="row"><button class="btn-link" data-action="copy">${icon("copy")} העתקת הסל</button></div>
+      <div class="share-row">
+        <a class="btn btn-wa btn-sm" ${items.length ? `href="${esc(waLink(S.basket))}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${icon("wa")} שליחה בוואטסאפ</a>
+        <button class="btn btn-outline btn-sm" data-action="share">${icon("link")} שיתוף קישור</button>
+      </div>
       <div class="row small muted">${icon("check")} הסל נשמר בדפדפן הזה</div>
     </div></aside>`;
 }
@@ -426,7 +486,15 @@ async function renderProducts() {
   await ensureLoaded();
   drawShop();
 }
+function phoneBar() {
+  let bar = $("#phoneBar");
+  const on = location.hash === "#products" && basketCount();
+  if (!on) { bar?.remove(); return; }
+  if (!bar) { bar = document.createElement("a"); bar.id = "phoneBar"; bar.className = "phone-bar"; bar.href = "#compare"; document.body.appendChild(bar); }
+  bar.innerHTML = `<span class="pb-n">${icon("basket")}<b>${basketCount()}</b> מוצרים · ${basketUnits()} יחידות</span><span class="pb-go">מצאו לי את הסל המשתלם ${icon("arrow")}</span>`;
+}
 function drawShop() {
+  phoneBar();
   const holder = $("#shopHolder"); if (!holder) return;
   const stores = selectedStores();
   const av = lastAvail || (lastAvail = availability(stores));
@@ -438,7 +506,7 @@ function drawShop() {
   holder.innerHTML = `<div class="shop">
     <nav class="cats" aria-label="קטגוריות"><h3>מה ברשימה שלך?</h3>${cats.map(c => `<button class="cat ${S.cat === c.id ? "active" : ""}" data-action="cat" data-cat="${c.id}"><span class="ic">${c.icon}</span>${esc(c.name)}<span class="n">${(c.id === "all" ? all : counts[c.id] || 0).toLocaleString("he-IL")}</span></button>`).join("")}</nav>
     <section>
-      <div class="list-head"><div><div class="crumbs">בונים את הסל › ${esc(catName)}</div><h2>מוסיפים מוצרים לסל</h2><p>חפשו מוצר ועדכנו כמות.</p></div><span class="pill">${rows.length.toLocaleString("he-IL")} מוצרים</span></div>
+      <div class="list-head"><div><div class="crumbs">בונים את הסל › ${S.q.trim() ? "חיפוש בכל הקטגוריות" : esc(catName)}</div><h2>מוסיפים מוצרים לסל</h2><p>חפשו מוצר ועדכנו כמות.</p></div><span class="pill">${rows.length.toLocaleString("he-IL")} מוצרים</span></div>
       <select class="input mobile-cats" data-action="catsel">${cats.map(c => `<option value="${c.id}" ${S.cat === c.id ? "selected" : ""}>${c.icon} ${esc(c.name)}</option>`).join("")}</select>
       <div class="searchbar"><div class="search">${icon("search")}<input class="input" id="q" placeholder="מה הסר בבית? חפשו מוצר, מותג או ברקוד" value="${esc(S.q)}" autocomplete="off"></div>
         <select class="input sortsel" id="sort"><option value="pop" ${S.sort === "pop" ? "selected" : ""}>נמכרים בהכי הרבה רשתות</option><option value="price" ${S.sort === "price" ? "selected" : ""}>מחיר נמוך</option><option value="name" ${S.sort === "name" ? "selected" : ""}>לפי שם</option></select></div>
@@ -651,6 +719,9 @@ document.addEventListener("click", e => {
     }
     case "open-basket": S.basket = { ...S.baskets[+el.dataset.i].items }; persist(); updateChrome(); location.hash = "#compare"; break;
     case "del-basket": S.baskets.splice(+el.dataset.i, 1); persist(); renderHome(); break;
+    case "ctab-more": { const t = el.closest(".ctab"); t.classList.add("open"); el.remove(); break; }
+    case "share": shareBasket(S.basket, ($("#saveName")?.value || "").trim()); break;
+    case "share-saved": { const b = S.baskets[+el.dataset.i]; shareBasket(b.items, b.name); break; }
     case "copy": {
       const text = Object.entries(S.basket).map(([c, n]) => `${pretty(S.byCode.get(c)?.[1] || c)} × ${n}`).join("\n");
       navigator.clipboard?.writeText(text).then(() => toast("הסל הועתק"), () => toast("לא הצלחנו להעתיק"));
@@ -674,12 +745,12 @@ document.addEventListener("input", e => {
 });
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#modal").hidden) closeModal(); });
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => { if (receiveShare()) { updateChrome(); loadCatalog().then(updateChrome); } route(); });
 
 // ------------------------------------------------------------------ boot
 (async function boot() {
   const mob = document.createElement("nav"); mob.className = "mobile-nav"; mob.setAttribute("aria-label", "ניווט");
-  mob.innerHTML = `<a href="#home" data-view="home">הסלים שלי</a><a href="#products" data-view="products">מוצרים</a><a href="#compare" data-view="compare">השוואה</a><a href="#branches" data-view="branches">סניפים</a>`;
+  mob.innerHTML = `<a href="#home" data-view="home">${icon("home")}<span>הסלים שלי</span></a><a href="#products" data-view="products">${icon("search")}<span>מוצרים</span></a><a href="#compare" data-view="compare">${icon("basket")}<span>השוואה</span><i id="mnavCount" hidden></i></a><a href="#branches" data-view="branches">${icon("store")}<span>סניפים</span></a>`;
   document.body.appendChild(mob);
   main().innerHTML = `<div class="loadbox"><b>טוענים את הסניפים...</b></div>`;
   try { await loadBase(); }
@@ -687,8 +758,9 @@ window.addEventListener("hashchange", route);
     main().innerHTML = `<div class="alert" style="margin-top:30px"><b>${icon("info")} הנתונים עדיין לא זמינים</b>האיסוף היומי עוד לא רץ, או שהקבצים לא נטענו. נסו שוב בעוד כמה דקות.</div>`;
     return;
   }
+  receiveShare();
   updateChrome();
-  if (basketCount()) loadCatalog().then(updateChrome);
+  if (basketCount()) loadCatalog().then(() => { updateChrome(); if (location.hash === "#compare") route(); });
   route();
 })();
 })();
