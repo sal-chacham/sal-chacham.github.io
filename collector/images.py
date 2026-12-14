@@ -55,7 +55,7 @@ def main():
         with open(CACHE, encoding="utf-8") as f:
             cache = json.load(f)
     age = (dt.datetime.utcnow() - dt.datetime.fromisoformat(cache["at"])).days if cache.get("at") else 999
-    if age >= 7 or "--refresh" in sys.argv:
+    if age >= 7 or len(cache.get("img", {})) < 1000 or "--refresh" in sys.argv:
         try:
             imgs = fetch_all()
             if len(imgs) > len(cache.get("img", {})) * 0.7:
