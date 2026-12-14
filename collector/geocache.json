@@ -301,6 +301,18 @@
 "lat": 32.32862,
 "lon": 34.85662
 },
+"ramilevy||בית שאן": {
+"city": "בית שאן",
+"exact": false,
+"lat": 32.49675,
+"lon": 35.4973
+},
+"ramilevy||נתניה": {
+"city": "נתניה",
+"exact": false,
+"lat": 32.32862,
+"lon": 34.85662
+},
 "ramilevy|א.ת באר טוביה|": {
 "city": "מועצה אזורית באר טוביה",
 "exact": true,
@@ -6301,6 +6313,96 @@
 "lon": 34.59697
 },
 "yohananof|unknown|תל אביב-יפו": {
+"city": "תל־אביב–יפו",
+"exact": false,
+"lat": 32.0853,
+"lon": 34.78181
+},
+"yohananof||אור עקיבא": {
+"city": "אור עקיבא",
+"exact": false,
+"lat": 32.50902,
+"lon": 34.91957
+},
+"yohananof||אשקלון": {
+"city": "אשקלון",
+"exact": false,
+"lat": 31.66532,
+"lon": 34.56504
+},
+"yohananof||באר שבע": {
+"city": "באר שבע",
+"exact": false,
+"lat": 31.24574,
+"lon": 34.79252
+},
+"yohananof||בית שאן": {
+"city": "בית שאן",
+"exact": false,
+"lat": 32.49675,
+"lon": 35.4973
+},
+"yohananof||גדרה": {
+"city": "גדרה",
+"exact": false,
+"lat": 31.81177,
+"lon": 34.78039
+},
+"yohananof||חדרה": {
+"city": "חדרה",
+"exact": false,
+"lat": 32.44074,
+"lon": 34.94011
+},
+"yohananof||חולון": {
+"city": "חולון",
+"exact": false,
+"lat": 32.01931,
+"lon": 34.78041
+},
+"yohananof||טבריה": {
+"city": "טבריה",
+"exact": false,
+"lat": 32.79385,
+"lon": 35.53286
+},
+"yohananof||כפר סבא": {
+"city": "כפר סבא",
+"exact": false,
+"lat": 32.17735,
+"lon": 34.90746
+},
+"yohananof||מודיעין-מכבים-רעות": {
+"city": "מודיעין-מכבים-רעות",
+"exact": false,
+"lat": 31.90857,
+"lon": 35.00693
+},
+"yohananof||נתיבות": {
+"city": "נתיבות",
+"exact": false,
+"lat": 31.42135,
+"lon": 34.58843
+},
+"yohananof||נתניה": {
+"city": "נתניה",
+"exact": false,
+"lat": 32.32862,
+"lon": 34.85662
+},
+"yohananof||רמת השרון": {
+"city": "רמת השרון",
+"exact": false,
+"lat": 32.14313,
+"lon": 34.83809
+},
+"yohananof||שדרות": {
+"city": "שדרות",
+"exact": false,
+"lat": 31.52647,
+"lon": 34.59697
+},
+"yohananof||תל אביב-יפו": {
 "city": "תל־אביב–יפו",
 "exact": false,
 "lat": 32.0853,
