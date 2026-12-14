@@ -68,9 +68,6 @@ jobs:
           python -c "import json,collections;s=json.load(open('site/data/stores.json'));print('no city',sum(1 for x in s if not x['city']),'no location',sum(1 for x in s if x['lat'] is None));print(collections.Counter(x['city'] for x in s).most_common(25))"
           du -sh site/data
 
-      - name: Product photos (Open Food Facts)
-        run: python collector/images.py
-
       - name: Save new branch locations
         run: |
           git config user.name "github-actions[bot]"

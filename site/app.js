@@ -55,18 +55,12 @@ async function loadBase() {
   S.meta = meta; S.stores = stores;
   if (S.chains) S.chains = S.chains.filter(c => meta.chains[c]);
 }
-// product photos by barcode (Open Food Facts); a card without one keeps its category icon
-const SHOW_PHOTOS = false; // Open Food Facts photos turned off: quality too uneven
-async function loadImages() {
-  if (!SHOW_PHOTOS) return;
-  if (!loadImages.p) loadImages.p = getJSON("data/img.json").then(j => { S.img = j; }).catch(() => { S.img = { img: {} }; });
-  return loadImages.p;
-}
+// product photos: the chain's own photo by barcode (Rami Levy's image server); a card without one keeps its category icon
+const photoUrl = p => /^\d{8,14}$/.test(p.code) && p.chains.includes("ramilevy") ? `https://img.rami-levy.co.il/product/${p.code}/small.jpg` : "";
 async function loadCatalog() {
   if (S.catalog) return S.catalog;
   if (!loadCatalog.p) loadCatalog.p = getJSON("data/catalog.json").then(c => {
     S.catalog = c;
-    loadImages().then(() => { if (lastAvail) drawShop(); });
     c.products.forEach((r, i) => { r.i = i; S.byCode.set(r[0], r); });
     return c;
   });
@@ -328,7 +322,7 @@ function productCard(r, av, stores) {
     ? `<span class="stepper"><button data-action="dec" data-code="${esc(p.code)}" aria-label="פחות">−</button><span>${qty}</span><button data-action="inc" data-code="${esc(p.code)}" aria-label="עוד">+</button></span>`
     : `<button class="add" data-action="inc" data-code="${esc(p.code)}" aria-label="הוספה לסל">+</button>`;
   return `<article class="prod">${bp ? '<span class="badge">מבצע בסניף</span>' : ""}
-    <div class="img" aria-hidden="true">${S.img?.img[p.code] ? `<img src="${esc(S.img.base + S.img.img[p.code])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${cat?.icon || "📦"}'))">` : (cat?.icon || "📦")}</div>
+    <div class="img${photoUrl(p) ? " ph" : ""}" aria-hidden="true">${photoUrl(p) ? `<img src="${esc(photoUrl(p))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('ph');this.replaceWith(document.createTextNode('${cat?.icon || "📦"}'))">` : (cat?.icon || "📦")}</div>
     <div class="brand">${esc(p.brand)}</div><div class="name">${esc(p.name)}</div><div class="size">${esc(p.size)}</div>
     ${a ? `<div class="from">הכי זול באזור${bp ? " (כולל מבצע)" : ""}</div><div class="price-row"><span class="price">${ils(Math.min(a.min, ...rows.map(r => r.deal?.unit ?? 1e9)))}</span>${ctrl}</div>
       <div class="unitp">${unitPrice(p, a.min)}</div>` : `<div class="price-row"><span class="na">לא נמכר בסניפים שבחרתם</span>${ctrl}</div>`}
