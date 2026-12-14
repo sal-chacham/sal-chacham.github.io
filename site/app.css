@@ -356,3 +356,4 @@ label.lbl{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
   .stepper button,.add{min-width:36px;min-height:36px}
   .modal-box,.modal .box{max-height:88vh;overflow:auto}
 }
+.share-row .btn{white-space:nowrap;padding-inline:8px}

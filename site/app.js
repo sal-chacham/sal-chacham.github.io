@@ -454,8 +454,8 @@ function basketPanel() {
       <a class="btn btn-primary" href="#compare" ${items.length ? "" : 'style="opacity:.55;pointer-events:none"'}>מצאו לי את הסל המשתלם ${icon("arrow")}</a>
       <div class="save"><input class="input" id="saveName" placeholder="שם לסל, למשל קנייה שבועית" style="padding:8px 12px"><button class="btn btn-outline btn-sm" data-action="save">שמירה</button></div>
       <div class="share-row">
-        <a class="btn btn-wa btn-sm" ${items.length ? `href="${esc(waLink(S.basket))}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${icon("wa")} שליחה בוואטסאפ</a>
-        <button class="btn btn-outline btn-sm" data-action="share">${icon("link")} שיתוף קישור</button>
+        <a class="btn btn-wa btn-sm" ${items.length ? `href="${esc(waLink(S.basket))}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${icon("wa")} וואטסאפ</a>
+        <button class="btn btn-outline btn-sm" data-action="share">${icon("link")} קישור לסל</button>
       </div>
       <div class="row small muted">${icon("check")} הסל נשמר בדפדפן הזה</div>
     </div></aside>`;
