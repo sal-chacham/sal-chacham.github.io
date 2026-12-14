@@ -1,1 +1,2801 @@
-{}
+{
+"osherad|אדום 24 פארק התעשיות כנות|": {},
+"osherad|אצל 26|": {
+"city": "אור יהודה",
+"exact": true,
+"lat": 32.02916,
+"lon": 34.85123
+},
+"osherad|בית הדפוס 29|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78521,
+"lon": 35.18352
+},
+"osherad|בן ציון גליס 30|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.10362,
+"lon": 34.89509
+},
+"osherad|בניין דוד 5|": {},
+"osherad|בעלי המלאכה 4|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.7483,
+"lon": 35.2097
+},
+"osherad|בת הדר|": {
+"city": "מועצה אזורית חוף אשקלון",
+"exact": true,
+"lat": 31.64652,
+"lon": 34.59603
+},
+"osherad|בת שבע 1 מתחם טלרד|": {},
+"osherad|גולדה מאיר 2|": {
+"city": "גבעת שמואל",
+"exact": true,
+"lat": 32.06958,
+"lon": 34.85121
+},
+"osherad|דרך בר יהודה 31|": {
+"city": "מועצה אזורית זבולון",
+"exact": true,
+"lat": 32.75536,
+"lon": 35.06146
+},
+"osherad|דרך הים 9|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.80408,
+"lon": 34.98586
+},
+"osherad|האיצטדיון 11|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.29279,
+"lon": 34.86557
+},
+"osherad|המסגר 22 אזה\"ת הצפוני|": {},
+"osherad|הנס מולר 6, צור שלום|": {
+"city": "קרית ביאליק",
+"exact": true,
+"lat": 32.86442,
+"lon": 35.0978
+},
+"osherad|הקוצר 15 אזור תעשיה עמק שרה|": {},
+"osherad|הקישון 11|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.96056,
+"lon": 34.79382
+},
+"osherad|חיים לסקוב|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.83193,
+"lon": 35.2434
+},
+"osherad|מורדי הגיטאות 6|": {
+"city": "רמת גן",
+"exact": true,
+"lat": 32.08987,
+"lon": 34.81426
+},
+"osherad|פייר קניג 26 קניון הדר|": {},
+"osherad|קרמינצקי 3|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06696,
+"lon": 34.79442
+},
+"osherad|שדרות תום לנטוס|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.31011,
+"lon": 34.86974
+},
+"osherad|שמגר 16|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.79468,
+"lon": 35.20859
+},
+"osherad|שמירה אימבר גדיש 9|": {
+"city": "קריית אונו",
+"exact": true,
+"lat": 32.03484,
+"lon": 34.86469
+},
+"osherad|תרשיש 1, א.ת. עד הלום|": {
+"city": "מועצה אזורית באר טוביה",
+"exact": true,
+"lat": 31.76125,
+"lon": 34.66402
+},
+"ramilevy|1 אורוגוואי|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.79019,
+"lon": 34.63071
+},
+"ramilevy|90 דרך החורש|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.81109,
+"lon": 35.1916
+},
+"ramilevy|https://www.rami-levy.co.il/he|": {},
+"ramilevy|unknown|": {},
+"ramilevy|א.ת באר טוביה|": {
+"city": "מועצה אזורית באר טוביה",
+"exact": true,
+"lat": 31.77395,
+"lon": 34.66645
+},
+"ramilevy|א.ת שילת|": {},
+"ramilevy|אחוזה 83|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.18259,
+"lon": 34.86552
+},
+"ramilevy|איזור תעשיה צפוני קרית שמונה|": {},
+"ramilevy|איתם 1|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.97966,
+"lon": 34.76145
+},
+"ramilevy|אלי כהן 43|": {
+"city": "אשקלון",
+"exact": true,
+"lat": 31.66971,
+"lon": 34.58227
+},
+"ramilevy|אסתר המלכה 4|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.75892,
+"lon": 35.22232
+},
+"ramilevy|בוליטמור 2 עין המפרץ|": {},
+"ramilevy|ביאליק 79|": {
+"city": "רמת גן",
+"exact": true,
+"lat": 32.08571,
+"lon": 34.81032
+},
+"ramilevy|בית הדפוס 13|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78594,
+"lon": 35.188
+},
+"ramilevy|בן גוריון 182|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.07489,
+"lon": 34.81846
+},
+"ramilevy|בן יהודה 174|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08744,
+"lon": 34.77339
+},
+"ramilevy|בן יהודה 23|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78116,
+"lon": 35.2168
+},
+"ramilevy|בר יהודה ישראל 111|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.08346,
+"lon": 34.8702
+},
+"ramilevy|גלגלי פלדה 2|": {},
+"ramilevy|דבורה הנביאה 127|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78473,
+"lon": 35.2236
+},
+"ramilevy|דרך הדרום 3 מרכז ביג|": {},
+"ramilevy|דרך השלום 13|": {
+"city": "נהריה",
+"exact": true,
+"lat": 33.01353,
+"lon": 35.10119
+},
+"ramilevy|דרך חברון 21|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.7244,
+"lon": 35.20389
+},
+"ramilevy|דרך עכו 192|": {
+"city": "עכו",
+"exact": true,
+"lat": 32.91954,
+"lon": 35.08187
+},
+"ramilevy|האומן,15|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.74994,
+"lon": 35.2096
+},
+"ramilevy|האורזים 8|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.3175,
+"lon": 34.87194
+},
+"ramilevy|הארז 32|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.11219,
+"lon": 34.8298
+},
+"ramilevy|הבנאי 6|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77533,
+"lon": 35.19046
+},
+"ramilevy|הזגג 11|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.81936,
+"lon": 34.99693
+},
+"ramilevy|הזית 10|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78977,
+"lon": 35.21124
+},
+"ramilevy|הזרם 2|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.04948,
+"lon": 34.76595
+},
+"ramilevy|החוזה מלובלין 2|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.3428,
+"lon": 34.8545
+},
+"ramilevy|החרושת 12|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.74767,
+"lon": 35.21443
+},
+"ramilevy|החרט 1 מרכז עינב ישפרו|": {},
+"ramilevy|היהלומים 8|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.81367,
+"lon": 34.66039
+},
+"ramilevy|היוצרים 7|": {
+"city": "כרמיאל",
+"exact": true,
+"lat": 32.92352,
+"lon": 35.30751
+},
+"ramilevy|היוצרים א.ת צפוני|": {},
+"ramilevy|הכרמל 1|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06774,
+"lon": 34.76769
+},
+"ramilevy|המברג 1|": {
+"city": "טבריה",
+"exact": true,
+"lat": 32.7838,
+"lon": 35.49885
+},
+"ramilevy|המחקר 3|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.29125,
+"lon": 34.86206
+},
+"ramilevy|המשעול הל\"ה 4|": {},
+"ramilevy|המתכנן 8|": {
+"city": "אשקלון",
+"exact": true,
+"lat": 31.63481,
+"lon": 34.55576
+},
+"ramilevy|הנשיא 2|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77022,
+"lon": 35.21381
+},
+"ramilevy|הסיבים 37|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.09171,
+"lon": 34.8572
+},
+"ramilevy|הע\"ל 7 עמק שרה|": {},
+"ramilevy|העמל 20|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.05201,
+"lon": 34.77394
+},
+"ramilevy|הפרסה 3|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.12295,
+"lon": 34.8366
+},
+"ramilevy|הקישון 9 קניון G|": {},
+"ramilevy|הרטום 40|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.30888,
+"lon": 34.87806
+},
+"ramilevy|הרצל 27|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06051,
+"lon": 34.77062
+},
+"ramilevy|השלום 1|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.1841,
+"lon": 34.85971
+},
+"ramilevy|וייצמן 14|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.08032,
+"lon": 34.87296
+},
+"ramilevy|זבוטינסקי 72|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08831,
+"lon": 34.78059
+},
+"ramilevy|חטיבה תשע 34|": {
+"city": "עפולה",
+"exact": true,
+"lat": 32.61988,
+"lon": 35.28916
+},
+"ramilevy|חלוצי התעשיה 73|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.81456,
+"lon": 35.06204
+},
+"ramilevy|חשמונאים 100|": {
+"city": "רמת גן",
+"exact": true,
+"lat": 32.08233,
+"lon": 34.81131
+},
+"ramilevy|יגאל אלון 4|": {
+"city": "רמלה",
+"exact": true,
+"lat": 31.92902,
+"lon": 34.86819
+},
+"ramilevy|יד חרוצים 18|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.75098,
+"lon": 35.21577
+},
+"ramilevy|יהושוע  חנקין 14|": {},
+"ramilevy|יעקב כהן 12|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.08861,
+"lon": 34.85059
+},
+"ramilevy|כנפי נשרים 26|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78777,
+"lon": 35.18567
+},
+"ramilevy|כפר החורש|": {
+"city": "מועצה אזורית עמק יזרעאל",
+"exact": true,
+"lat": 32.70133,
+"lon": 35.27419
+},
+"ramilevy|כרמי גת|": {
+"city": "קרית גת",
+"exact": true,
+"lat": 31.62902,
+"lon": 34.77243
+},
+"ramilevy|מבצע קדש 68|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.10152,
+"lon": 34.83085
+},
+"ramilevy|מגדיאל 57|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.16089,
+"lon": 34.90408
+},
+"ramilevy|מוטי קינד 1|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.8949,
+"lon": 34.78902
+},
+"ramilevy|מנחם בגין 23|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.09281,
+"lon": 34.8297
+},
+"ramilevy|מנחם בגין 2|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.19432,
+"lon": 34.85213
+},
+"ramilevy|מרכז מסחרי מטה בנמין|": {},
+"ramilevy|מרכז מסחרי נוימן|": {},
+"ramilevy|משה פלימן 4|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.78918,
+"lon": 34.96848
+},
+"ramilevy|סוקולוב 56|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.09161,
+"lon": 34.83365
+},
+"ramilevy|סוקולוב 84|": {
+"city": "הרצליה",
+"exact": true,
+"lat": 32.16706,
+"lon": 34.8504
+},
+"ramilevy|עולי הגרדום 1|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.10931,
+"lon": 34.83368
+},
+"ramilevy|צהל 99|": {
+"city": "קרית אונו",
+"exact": true,
+"lat": 32.05166,
+"lon": 34.85997
+},
+"ramilevy|צומת בית הגדי|": {},
+"ramilevy|צומת גוש עציון|": {},
+"ramilevy|קניון הבאר|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.97569,
+"lon": 34.77417
+},
+"ramilevy|קניון זכרון הנשיא 35|": {},
+"ramilevy|קניון עזריאלי אור יהודה מינוס 1|": {},
+"ramilevy|קניון עטרות|": {},
+"ramilevy|רוטשילד 182|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.0759,
+"lon": 34.88508
+},
+"ramilevy|רוטשילד 39|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.06401,
+"lon": 34.77402
+},
+"ramilevy|רוטשילד 45|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.09045,
+"lon": 34.88096
+},
+"ramilevy|שבזי 12|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.93223,
+"lon": 34.80672
+},
+"ramilevy|שבט לוי 14 רובע יב|": {},
+"ramilevy|שד הציונות 1|": {},
+"ramilevy|שד משה דיין מתחם סינימה|": {},
+"ramilevy|שדרות דב יוסף|": {},
+"ramilevy|שדרות החוצבים 10|": {
+"city": "מבשרת ציון",
+"exact": true,
+"lat": 31.79387,
+"lon": 35.14608
+},
+"ramilevy|שדרות הרצל 91|": {
+"city": "רמלה",
+"exact": true,
+"lat": 31.9263,
+"lon": 34.87715
+},
+"ramilevy|שדרות משה דיין 32|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.83338,
+"lon": 35.23447
+},
+"ramilevy|שדרות נהר הירקון 38|": {
+"city": "בית שמש",
+"exact": true,
+"lat": 31.70879,
+"lon": 34.99357
+},
+"ramilevy|שוקן 1|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.05468,
+"lon": 34.77231
+},
+"ramilevy|שטמפפר 37|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.09124,
+"lon": 34.88712
+},
+"ramilevy|תדהר 1|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.79398,
+"lon": 34.99878
+},
+"ramilevy|תמנע 6|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.79818,
+"lon": 35.22207
+},
+"ramilevy|תרנ\"א 20|": {
+"city": "חדרה",
+"exact": true,
+"lat": 32.43363,
+"lon": 34.92494
+},
+"shufersal|1 אבני חושן|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.76718,
+"lon": 34.62514
+},
+"shufersal|1 אחי מאיר|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.07064,
+"lon": 34.83776
+},
+"shufersal|1 אלה|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.89745,
+"lon": 34.77148
+},
+"shufersal|1 דוכיפת|": {
+"city": "עפולה",
+"exact": true,
+"lat": 32.61813,
+"lon": 35.32951
+},
+"shufersal|1 השיקמה|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.96377,
+"lon": 34.79944
+},
+"shufersal|1 זנגוויל|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.3293,
+"lon": 34.86056
+},
+"shufersal|1 כרמל|": {
+"city": "אור יהודה",
+"exact": true,
+"lat": 32.03554,
+"lon": 34.85945
+},
+"shufersal|1 רח' הרצל|": {},
+"shufersal|10 משה לוי|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.9872,
+"lon": 34.77345
+},
+"shufersal|10 שירת הים|": {
+"city": "מועצה אזורית חוף אשקלון",
+"exact": true,
+"lat": 31.69915,
+"lon": 34.6133
+},
+"shufersal|11 שדרות יצחק שמיר|": {
+"city": "אור יהודה",
+"exact": true,
+"lat": 32.04053,
+"lon": 34.85654
+},
+"shufersal|121 שדרות ירושליים|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.04055,
+"lon": 34.75634
+},
+"shufersal|124 אבן גבירול|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08692,
+"lon": 34.78221
+},
+"shufersal|14 רחוב הבנים|": {},
+"shufersal|17 יצחק שמיר|": {
+"city": "אור יהודה",
+"exact": true,
+"lat": 32.04054,
+"lon": 34.85621
+},
+"shufersal|19 אריאל שרון|": {
+"city": "נהריה",
+"exact": true,
+"lat": 33.01309,
+"lon": 35.10934
+},
+"shufersal|19 הרצל|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.92747,
+"lon": 34.79701
+},
+"shufersal|1ניון אורות|": {},
+"shufersal|2 החסידה|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.91039,
+"lon": 34.80089
+},
+"shufersal|2 הנשיאים|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.18375,
+"lon": 34.86182
+},
+"shufersal|2 יצחק נבון|": {
+"city": "קריית אונו",
+"exact": true,
+"lat": 32.06108,
+"lon": 34.83819
+},
+"shufersal|2 מנגו|": {
+"city": "אשקלון",
+"exact": true,
+"lat": 31.67613,
+"lon": 34.57362
+},
+"shufersal|2 עמק האלה|": {
+"city": "רמת גן",
+"exact": true,
+"lat": 32.05115,
+"lon": 34.84583
+},
+"shufersal|2 פרדס רימונים|": {
+"city": "אור עקיבא",
+"exact": true,
+"lat": 32.48432,
+"lon": 34.91602
+},
+"shufersal|2 שלמה המלך|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77896,
+"lon": 35.22465
+},
+"shufersal|20 נחל פרת|": {
+"city": "שדרות",
+"exact": true,
+"lat": 31.53773,
+"lon": 34.58204
+},
+"shufersal|22 אלג’ליל|": {},
+"shufersal|22 לח\"י|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.79906,
+"lon": 35.23583
+},
+"shufersal|24 פנחס רוזן|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.11281,
+"lon": 34.82537
+},
+"shufersal|25 ירמיהו|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.79191,
+"lon": 35.20466
+},
+"shufersal|26 חיים ויצמן|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.02096,
+"lon": 34.77157
+},
+"shufersal|27 ההסתדרות|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.9348,
+"lon": 34.79447
+},
+"shufersal|28 גאולה|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.93235,
+"lon": 34.81015
+},
+"shufersal|28 האורזים|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.31287,
+"lon": 34.87026
+},
+"shufersal|28 הגבורה|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06592,
+"lon": 34.80338
+},
+"shufersal|3 מורטן מונדל|": {},
+"shufersal|30 הע\"ל|": {
+"city": "באר-שבע",
+"exact": true,
+"lat": 31.23684,
+"lon": 34.79305
+},
+"shufersal|30 מטודלה|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77153,
+"lon": 35.2107
+},
+"shufersal|34 דוד המלך|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07965,
+"lon": 34.78614
+},
+"shufersal|34 יצחק רבין|": {
+"city": "מודיעין-מכבים-רעות",
+"exact": true,
+"lat": 31.89308,
+"lon": 35.00426
+},
+"shufersal|35 בר כוכבא|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.09381,
+"lon": 34.88535
+},
+"shufersal|4 קניון שמונה סנטר צ'רנחובסקי|": {},
+"shufersal|4 רחוב הבזלת|": {},
+"shufersal|43 בן איש חי|": {
+"city": "בית שמש",
+"exact": true,
+"lat": 31.7481,
+"lon": 35.00072
+},
+"shufersal|5 דוכיפת|": {
+"city": "עפולה",
+"exact": true,
+"lat": 32.6184,
+"lon": 35.3292
+},
+"shufersal|53 רש\"י|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78766,
+"lon": 35.21264
+},
+"shufersal|55 ההסתדרות|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.01779,
+"lon": 34.77384
+},
+"shufersal|55 המוראים|": {
+"city": "בית שמש",
+"exact": true,
+"lat": 31.70209,
+"lon": 34.96994
+},
+"shufersal|6 עין הים עין גדי|": {},
+"shufersal|61 אל קודס|": {
+"city": "אום אל-פחם",
+"exact": true,
+"lat": 32.52455,
+"lon": 35.15867
+},
+"shufersal|7 דרך הערבה|": {
+"city": "מועצה אזורית חוף אשקלון",
+"exact": true,
+"lat": 31.63906,
+"lon": 34.60889
+},
+"shufersal|7 מול מנחם בגין|": {},
+"shufersal|73 עמק יזראל|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.09914,
+"lon": 34.83508
+},
+"shufersal|73 עמק יזרעאל|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.09744,
+"lon": 34.83512
+},
+"shufersal|87 העצמאות|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07309,
+"lon": 34.86354
+},
+"shufersal|WWW.SHUFERSAL.CO.IL|": {},
+"shufersal|א.ת חוצות כרמיאל|": {},
+"shufersal|א.ת. עמק חפר|": {},
+"shufersal|אבן גבירול 71|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08278,
+"lon": 34.78066
+},
+"shufersal|אבן גבירול157|": {},
+"shufersal|אבני נזר 46|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.08307,
+"lon": 34.84246
+},
+"shufersal|אגרון 1|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77582,
+"lon": 35.21856
+},
+"shufersal|אדמונד רוטשילד 8|": {
+"city": "אשקלון",
+"exact": true,
+"lat": 31.68739,
+"lon": 34.57906
+},
+"shufersal|אהבת שלום 9|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.07577,
+"lon": 34.8369
+},
+"shufersal|אהליאב 21|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.79287,
+"lon": 35.20217
+},
+"shufersal|אהרון בקר 8|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.12288,
+"lon": 34.81651
+},
+"shufersal|אוסטשינסקי 15|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.95745,
+"lon": 34.80541
+},
+"shufersal|אוסישקין 3|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.09308,
+"lon": 34.83852
+},
+"shufersal|אוסישקין 5|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.0964,
+"lon": 34.77739
+},
+"shufersal|אורגים פינת ב.ג|": {},
+"shufersal|אורוגאי 3|": {},
+"shufersal|אורט ישראל 25|": {
+"city": "בת ים",
+"exact": true,
+"lat": 32.01237,
+"lon": 34.74875
+},
+"shufersal|אזור התעשייה ב|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.197,
+"lon": 34.8819
+},
+"shufersal|אזור התעשייה|": {
+"city": "רמת גן",
+"exact": true,
+"lat": 32.05778,
+"lon": 34.83836
+},
+"shufersal|אחוזה 82|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.18259,
+"lon": 34.86552
+},
+"shufersal|איינשטיין 20|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.78409,
+"lon": 34.99003
+},
+"shufersal|אלונים 1, קרית טבעון, קניון חוצות אלונים|": {},
+"shufersal|אלטלף 4 א.ת יהוד|": {
+"city": "יהוד מונוסון",
+"exact": true,
+"lat": 32.02582,
+"lon": 34.89883
+},
+"shufersal|אליהו סעדון 128|": {
+"city": "אור יהודה",
+"exact": true,
+"lat": 32.02588,
+"lon": 34.85629
+},
+"shufersal|אליעזרפרידמן 9|": {},
+"shufersal|אלנקווה|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.81172,
+"lon": 35.2145
+},
+"shufersal|אלעד|": {
+"city": "אלעד",
+"exact": true,
+"lat": 32.05007,
+"lon": 34.95215
+},
+"shufersal|אם המושבות|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.09973,
+"lon": 34.83106
+},
+"shufersal|אסותא רמת החייל|": {},
+"shufersal|אפרים לרון 20|": {
+"city": "באר-שבע",
+"exact": true,
+"lat": 31.23046,
+"lon": 34.76936
+},
+"shufersal|אקספרס בית חשמונאי|": {},
+"shufersal|ארבע אגודות 1|": {},
+"shufersal|ארלוזרוב 53|": {},
+"shufersal|בארות יצחק|": {
+"city": "בארות יצחק",
+"exact": true,
+"lat": 32.03937,
+"lon": 34.91091
+},
+"shufersal|בוני העיר 9|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.10104,
+"lon": 34.78337
+},
+"shufersal|בוסתנאי 14|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76488,
+"lon": 35.21262
+},
+"shufersal|בורוכוב 54|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.07889,
+"lon": 34.80983
+},
+"shufersal|בורלא 1 שכ.ניות|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76731,
+"lon": 35.20223
+},
+"shufersal|בזק 1 פינת ברקן|": {},
+"shufersal|בי\"ח אסותא אשדוד|": {},
+"shufersal|בית חולים הדסה|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76522,
+"lon": 35.14995
+},
+"shufersal|בלוך|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.07699,
+"lon": 34.81261
+},
+"shufersal|בלינסון פ\"ת|": {},
+"shufersal|בלפור 25|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 32.08268,
+"lon": 34.88772
+},
+"shufersal|בן גוריון 19|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07933,
+"lon": 34.87062
+},
+"shufersal|בן גוריון 35|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07608,
+"lon": 34.87065
+},
+"shufersal|בן יהודה 75|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08099,
+"lon": 34.77025
+},
+"shufersal|בן יהודה 79|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08136,
+"lon": 34.77049
+},
+"shufersal|בני בנימין 23|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.29694,
+"lon": 34.84299
+},
+"shufersal|בני-ברק|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.08739,
+"lon": 34.83244
+},
+"shufersal|בעלי המלאכה 3|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.74789,
+"lon": 35.21033
+},
+"shufersal|בר אילן 24|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.79426,
+"lon": 35.21667
+},
+"shufersal|בר יהודה 147|": {
+"city": "נשר",
+"exact": true,
+"lat": 32.78052,
+"lon": 35.03853
+},
+"shufersal|ברזיל 15|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.1116,
+"lon": 34.79682
+},
+"shufersal|ברכת אברהם 22|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.81184,
+"lon": 35.21718
+},
+"shufersal|ברנשטיין 2|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.75814,
+"lon": 35.18504
+},
+"shufersal|גבעת טל|": {
+"city": "ראש העין",
+"exact": true,
+"lat": 32.0962,
+"lon": 34.96216
+},
+"shufersal|גבעתיים|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.07011,
+"lon": 34.80987
+},
+"shufersal|גולדה מאיר 1|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.16494,
+"lon": 34.89863
+},
+"shufersal|גולדהמאיר  7|": {},
+"shufersal|גיבורי ישראל 5|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.89224,
+"lon": 34.80738
+},
+"shufersal|ד.דגניה 14|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06308,
+"lon": 34.76538
+},
+"shufersal|ד.ויצמן 1|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07722,
+"lon": 34.78783
+},
+"shufersal|דהאר עומר אלזידאני 32|": {},
+"shufersal|דוד רמז 39|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.9603,
+"lon": 34.79208
+},
+"shufersal|דיזינגוף 102|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08814,
+"lon": 34.77521
+},
+"shufersal|דיזנגוף 50|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07551,
+"lon": 34.77554
+},
+"shufersal|דלית אל כרמל|": {
+"city": "דלית אל-כרמל",
+"exact": true,
+"lat": 32.69224,
+"lon": 35.04828
+},
+"shufersal|דרך ארץ|": {
+"city": "אשקלון",
+"exact": true,
+"lat": 31.68661,
+"lon": 34.59731
+},
+"shufersal|דרך האילנות 41|": {
+"city": "מועצה אזורית חוף הכרמל",
+"exact": true,
+"lat": 32.66097,
+"lon": 34.95519
+},
+"shufersal|דרך הים 3|": {
+"city": "גני תקווה",
+"exact": true,
+"lat": 32.06406,
+"lon": 34.87807
+},
+"shufersal|דרך הפרחים 38|": {
+"city": "כפר מונש",
+"exact": true,
+"lat": 32.34968,
+"lon": 34.9182
+},
+"shufersal|דרך הקידמה צמרת|": {},
+"shufersal|דרך ז'בוטינסקי|": {
+"city": "גבעת שמואל",
+"exact": true,
+"lat": 32.06841,
+"lon": 34.85009
+},
+"shufersal|דרך חיפה 52|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.80792,
+"lon": 34.97902
+},
+"shufersal|דרך לב השרון 422|": {
+"city": "טייבה",
+"exact": true,
+"lat": 32.26756,
+"lon": 34.99378
+},
+"shufersal|דרך משה דיין 7|": {},
+"shufersal|דרך עכו  192|": {},
+"shufersal|דרך צרפת 11|": {},
+"shufersal|דרך קדם 5|": {},
+"shufersal|האודם|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.14409,
+"lon": 34.88805
+},
+"shufersal|האומן 17|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.75076,
+"lon": 35.20904
+},
+"shufersal|האורזים 2|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.3175,
+"lon": 34.87194
+},
+"shufersal|האורן 47|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76684,
+"lon": 35.16044
+},
+"shufersal|האחוזה 114|": {
+"city": "שדרות",
+"exact": true,
+"lat": 31.53726,
+"lon": 34.5821
+},
+"shufersal|האנרגיה 77|": {
+"city": "באר שבע",
+"exact": true,
+"lat": 31.26336,
+"lon": 34.81116
+},
+"shufersal|הבושם 16|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.90196,
+"lon": 34.79901
+},
+"shufersal|הבושם 7 א.ת. קלה|": {},
+"shufersal|הבנאי 3|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77519,
+"lon": 35.19005
+},
+"shufersal|הבנאי 6|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77533,
+"lon": 35.19046
+},
+"shufersal|הבנים 12|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.15612,
+"lon": 34.89233
+},
+"shufersal|הבנים 46|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.93098,
+"lon": 34.80468
+},
+"shufersal|הגביע 1|": {
+"city": "בנימינה",
+"exact": true,
+"lat": 32.51787,
+"lon": 34.94062
+},
+"shufersal|הגליל 17|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.18128,
+"lon": 34.8781
+},
+"shufersal|הגליל 31|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.96203,
+"lon": 34.78867
+},
+"shufersal|הגליל 58|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.79109,
+"lon": 35.01692
+},
+"shufersal|הדולפין 1|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.05023,
+"lon": 34.75085
+},
+"shufersal|הדקל 30 מתחם שוהם מרקט|": {},
+"shufersal|הדקל 49|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.89092,
+"lon": 34.77364
+},
+"shufersal|הדר חיפה|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.81276,
+"lon": 34.9998
+},
+"shufersal|הדרור 2|": {
+"city": "יבנה",
+"exact": true,
+"lat": 31.871,
+"lon": 34.7421
+},
+"shufersal|ההגנה 2|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.05448,
+"lon": 34.78244
+},
+"shufersal|ההדרים 17|": {
+"city": "לוד",
+"exact": true,
+"lat": 31.95251,
+"lon": 34.90573
+},
+"shufersal|ההנפה|": {},
+"shufersal|הזית פינת גלבוע|": {},
+"shufersal|החרושת8|": {},
+"shufersal|החשמונאים 15|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78973,
+"lon": 35.20874
+},
+"shufersal|החשמונאים 41|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07086,
+"lon": 34.77762
+},
+"shufersal|החשמונאים 84 פינת קרליבך|": {},
+"shufersal|היבנר 29|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.0801,
+"lon": 34.87541
+},
+"shufersal|הירדן 90|": {
+"city": "בית שמש",
+"exact": true,
+"lat": 31.71653,
+"lon": 34.99958
+},
+"shufersal|הכלניות 49|": {
+"city": "רכסים",
+"exact": true,
+"lat": 32.75383,
+"lon": 35.10294
+},
+"shufersal|הלוחמים 62|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.02917,
+"lon": 34.77264
+},
+"shufersal|הלח\"י 28|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07373,
+"lon": 34.89683
+},
+"shufersal|המייסדים|": {
+"city": "קרית מלאכי",
+"exact": true,
+"lat": 31.73301,
+"lon": 34.74983
+},
+"shufersal|המנוף 7|": {
+"city": "באר-שבע",
+"exact": true,
+"lat": 31.22832,
+"lon": 34.81013
+},
+"shufersal|המעפיל|": {
+"city": "המעפיל",
+"exact": true,
+"lat": 32.37833,
+"lon": 34.98398
+},
+"shufersal|הנביאים 3 רובע י|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.78103,
+"lon": 34.64921
+},
+"shufersal|הנשיא 1 צ.פרדסיה|": {
+"city": "פרדסיה",
+"exact": true,
+"lat": 32.30446,
+"lon": 34.90154
+},
+"shufersal|הסתת 15 א תעשיה|": {},
+"shufersal|העליה 1|": {
+"city": "באר שבע",
+"exact": true,
+"lat": 31.25299,
+"lon": 34.78213
+},
+"shufersal|העמקים 1|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.87487,
+"lon": 34.81525
+},
+"shufersal|העצמאות 65|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07459,
+"lon": 34.86915
+},
+"shufersal|הערבה|": {
+"city": "מועצה אזורית הערבה התיכונה",
+"exact": true,
+"lat": 30.60318,
+"lon": 35.19324
+},
+"shufersal|הערים התאומות 28|": {
+"city": "באר שבע",
+"exact": true,
+"lat": 31.28149,
+"lon": 34.7992
+},
+"shufersal|הפטיש 8,א.ת.|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.15534,
+"lon": 34.92054
+},
+"shufersal|הפטיש|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.15534,
+"lon": 34.92054
+},
+"shufersal|הפלדהקניון אחים|": {},
+"shufersal|הצופית 40|": {
+"city": "תל מונד",
+"exact": true,
+"lat": 32.2491,
+"lon": 34.9248
+},
+"shufersal|הקנאים 29|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.95515,
+"lon": 34.82713
+},
+"shufersal|הר כנען|": {
+"city": "צפת",
+"exact": true,
+"lat": 32.97981,
+"lon": 35.50694
+},
+"shufersal|הר\"ן 6 פינת פנים המאירים|": {},
+"shufersal|הרב כהנמן 64|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.08244,
+"lon": 34.84115
+},
+"shufersal|הרב מסעוד אשר פינטו 20|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.10025,
+"lon": 34.89448
+},
+"shufersal|הרב מסעוד אשר20א|": {},
+"shufersal|הרב עובדיה יוסף 10|": {
+"city": "קרית גת",
+"exact": true,
+"lat": 31.61458,
+"lon": 34.75397
+},
+"shufersal|הרוא\"ה 131|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.81924,
+"lon": 35.19441
+},
+"shufersal|הרצל 183|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.89925,
+"lon": 34.81007
+},
+"shufersal|השומר 10|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.75455,
+"lon": 35.19585
+},
+"shufersal|התשבי 9|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.80934,
+"lon": 34.98365
+},
+"shufersal|וייצמן 6|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.08127,
+"lon": 34.87288
+},
+"shufersal|ויצמן 20|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.92783,
+"lon": 34.79844
+},
+"shufersal|ויצמן 29|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08208,
+"lon": 34.78871
+},
+"shufersal|ויצמן 300 מתחם G|": {},
+"shufersal|ויצמן 6|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.08127,
+"lon": 34.87288
+},
+"shufersal|ורדיה10|": {},
+"shufersal|ז'בוטינסקי 45|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.07339,
+"lon": 34.81398
+},
+"shufersal|זבוטינסקי 16|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77112,
+"lon": 35.22056
+},
+"shufersal|זבוטינסקי 25|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77088,
+"lon": 35.21935
+},
+"shufersal|זית שמן 3|": {},
+"shufersal|זלמן ארן 1|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.02014,
+"lon": 34.76809
+},
+"shufersal|זריצקי 4|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.1145,
+"lon": 34.79107
+},
+"shufersal|חבל מודיעין|": {
+"city": "",
+"exact": true,
+"lat": 31.98952,
+"lon": 34.9419
+},
+"shufersal|חולון הפלד 270|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.01889,
+"lon": 34.8016
+},
+"shufersal|חוצות אלונים|": {
+"city": "מועצה אזורית עמק יזרעאל",
+"exact": true,
+"lat": 32.71034,
+"lon": 35.1436
+},
+"shufersal|חורב 15|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.78455,
+"lon": 34.98712
+},
+"shufersal|חי 67|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.76685,
+"lon": 34.6323
+},
+"shufersal|חייל הנדסה 1|": {},
+"shufersal|חיים הזז 5|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.11575,
+"lon": 34.8284
+},
+"shufersal|חיים סרני 1|": {},
+"shufersal|חנה סנש 9|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.9306,
+"lon": 34.805
+},
+"shufersal|חנקין 12|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.18098,
+"lon": 34.87722
+},
+"shufersal|חרמון 7 א ת.|": {
+"city": "",
+"exact": true,
+"lat": 31.99269,
+"lon": 34.90926
+},
+"shufersal|טאגור 38|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.1174,
+"lon": 34.79778
+},
+"shufersal|טארק עבדאלחי|": {},
+"shufersal|טשרניחובסקי/35|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76575,
+"lon": 35.20628
+},
+"shufersal|יגאל אלון 76|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06543,
+"lon": 34.79276
+},
+"shufersal|יהודה מכבי 81|": {
+"city": "אבן יהודה",
+"exact": true,
+"lat": 32.27411,
+"lon": 34.89345
+},
+"shufersal|יוסף ספיר 9|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.99438,
+"lon": 34.75188
+},
+"shufersal|יוקנעם|": {
+"city": "יקנעם עילית",
+"exact": true,
+"lat": 32.64806,
+"lon": 35.09435
+},
+"shufersal|יותם 20|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76277,
+"lon": 35.21448
+},
+"shufersal|יעל רום 8|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.96554,
+"lon": 34.82777
+},
+"shufersal|יצחק רבין 17|": {
+"city": "חדרה",
+"exact": true,
+"lat": 32.4293,
+"lon": 34.92383
+},
+"shufersal|ירושלים  70|": {
+"city": "רמת גן",
+"exact": true,
+"lat": 32.07431,
+"lon": 34.82732
+},
+"shufersal|ירושלים 1|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.93601,
+"lon": 34.81039
+},
+"shufersal|ירושלים הבירה|": {
+"city": "בית שאן",
+"exact": true,
+"lat": 32.49476,
+"lon": 35.49599
+},
+"shufersal|ירושלים השלמה 52|": {
+"city": "ראש העין",
+"exact": true,
+"lat": 32.09706,
+"lon": 34.9577
+},
+"shufersal|ירכא|": {
+"city": "ירכא",
+"exact": true,
+"lat": 32.95489,
+"lon": 35.20879
+},
+"shufersal|ישפרו סנטר|": {
+"city": "קרית גת",
+"exact": true,
+"lat": 31.6033,
+"lon": 34.75794
+},
+"shufersal|כורש 5|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77952,
+"lon": 35.22305
+},
+"shufersal|ככר מאירהוף|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.82416,
+"lon": 34.98281
+},
+"shufersal|כנפי נשרים 24|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78785,
+"lon": 35.18665
+},
+"shufersal|כפר סבא צפון|": {
+"city": "כפר סבא",
+"exact": true,
+"lat": 32.19132,
+"lon": 34.89102
+},
+"shufersal|כפר סבא|": {
+"city": "כפר סבא",
+"exact": true,
+"lat": 32.17735,
+"lon": 34.90746
+},
+"shufersal|כצנלסון 19|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.96695,
+"lon": 34.7979
+},
+"shufersal|כצנלסון/מנדל 67|": {},
+"shufersal|לב האגם 10|": {},
+"shufersal|לואיס ברנדס 3|": {},
+"shufersal|לוחמי הגטאות 36|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.92506,
+"lon": 34.80144
+},
+"shufersal|ליבריה 2 דניה|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.76866,
+"lon": 35.00362
+},
+"shufersal|מ.תדיראן,ק.עקרון|": {},
+"shufersal|מאה שערים 42|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78656,
+"lon": 35.22081
+},
+"shufersal|מאיר יערי 19|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.10012,
+"lon": 34.78753
+},
+"shufersal|מאיר-כפר סבא|": {
+"city": "כפר סבא",
+"exact": true,
+"lat": 32.1819,
+"lon": 34.89608
+},
+"shufersal|מאירוביץ 17|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.95862,
+"lon": 34.80859
+},
+"shufersal|מודיעין|": {
+"city": "מודיעין-מכבים-רעות",
+"exact": true,
+"lat": 31.90857,
+"lon": 35.00693
+},
+"shufersal|מורד הגיא 100|": {
+"city": "כרמיאל",
+"exact": true,
+"lat": 32.90778,
+"lon": 35.29395
+},
+"shufersal|מלכי ישראל 178|": {
+"city": "קרית גת",
+"exact": true,
+"lat": 31.61609,
+"lon": 34.7574
+},
+"shufersal|מלצר 20|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.90203,
+"lon": 34.81894
+},
+"shufersal|מנחם בגין פינת שדרות הרצל|": {},
+"shufersal|מרינה|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.08775,
+"lon": 34.88205
+},
+"shufersal|מרכז מסחרי ויוה|": {},
+"shufersal|מרכז מסחרי כפר גנים|": {},
+"shufersal|מרכז מסחרי כפר ו|": {},
+"shufersal|מרכז מסחרי מיתר|": {},
+"shufersal|מרכז מסחרי רהט|": {},
+"shufersal|מרכז מסחרי רמה א|": {
+"city": "בית שמש",
+"exact": true,
+"lat": 31.71427,
+"lon": 34.98896
+},
+"shufersal|מרכז מסחרי רמת|": {
+"city": "בית שמש",
+"exact": true,
+"lat": 31.7133,
+"lon": 34.98854
+},
+"shufersal|מרכז מסחרי|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07623,
+"lon": 34.91094
+},
+"shufersal|מרכז רסקו רח' עצמון|": {},
+"shufersal|מרכז רפואי הלל יפה חדרה|": {},
+"shufersal|מרכז שפע אנרגיה|": {},
+"shufersal|מרמורק 10|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07147,
+"lon": 34.78017
+},
+"shufersal|משה דיין 8|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.83699,
+"lon": 35.23397
+},
+"shufersal|משה לוי 13|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.93342,
+"lon": 34.78936
+},
+"shufersal|משמר השרון|": {
+"city": "משמר השרון",
+"exact": true,
+"lat": 32.35648,
+"lon": 34.90336
+},
+"shufersal|מתחם ביג|": {
+"city": "טבריה",
+"exact": true,
+"lat": 32.7851,
+"lon": 35.4976
+},
+"shufersal|מתחם סינמה סיטי , רחוב המחקר|": {},
+"shufersal|מתחם עין שמר|": {},
+"shufersal|נאג'רה 2|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06942,
+"lon": 34.76859
+},
+"shufersal|נגבה 8|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76354,
+"lon": 35.2112
+},
+"shufersal|נהר הירדן|": {
+"city": "מועצה אזורית עמק הירדן",
+"exact": true,
+"lat": 32.91718,
+"lon": 35.62268
+},
+"shufersal|נווה דקלים 44|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.97938,
+"lon": 34.76091
+},
+"shufersal|נחום חת 5|": {
+"city": "טירת הכרמל",
+"exact": true,
+"lat": 32.78341,
+"lon": 34.9611
+},
+"shufersal|נחל קדרון 15|": {
+"city": "בית שמש",
+"exact": true,
+"lat": 31.71701,
+"lon": 35.00143
+},
+"shufersal|נחליאלי 2|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.83467,
+"lon": 34.97906
+},
+"shufersal|נחשול 30|": {
+"city": "לוד",
+"exact": true,
+"lat": 31.93354,
+"lon": 34.87602
+},
+"shufersal|נחשון 10|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76467,
+"lon": 35.22612
+},
+"shufersal|ניו פארם גבעת שמואל|": {},
+"shufersal|ניו פארם חיפה|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.78982,
+"lon": 34.96585
+},
+"shufersal|ניסים גאון 79|": {
+"city": "אלעד",
+"exact": true,
+"lat": 32.05188,
+"lon": 34.95354
+},
+"shufersal|נעמי שמר|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.19415,
+"lon": 34.86369
+},
+"shufersal|נשר המרגנית 1|": {
+"city": "נשר",
+"exact": true,
+"lat": 32.77171,
+"lon": 35.03222
+},
+"shufersal|נשר תל-חנן|": {
+"city": "נשר",
+"exact": true,
+"lat": 32.76977,
+"lon": 35.0455
+},
+"shufersal|נתן ברניצקי 13|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.95894,
+"lon": 34.79933
+},
+"shufersal|נתניה|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.32862,
+"lon": 34.85662
+},
+"shufersal|סביונים|": {
+"city": "מעלות תרשיחא",
+"exact": true,
+"lat": 33.02445,
+"lon": 35.27724
+},
+"shufersal|סולל בונה 2|": {},
+"shufersal|סוקולוב 26|": {
+"city": "רמת השרון",
+"exact": true,
+"lat": 32.14053,
+"lon": 34.83648
+},
+"shufersal|סוקולוב 37|": {
+"city": "רמת השרון",
+"exact": true,
+"lat": 32.14225,
+"lon": 34.83662
+},
+"shufersal|סוקולוב 48|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.09102,
+"lon": 34.83378
+},
+"shufersal|סוקולוב 74|": {
+"city": "רמת השרון",
+"exact": true,
+"lat": 32.14644,
+"lon": 34.83913
+},
+"shufersal|סירקין 17|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.0786,
+"lon": 34.81539
+},
+"shufersal|סמילנסקי 13|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.95828,
+"lon": 34.80572
+},
+"shufersal|עזרה בני ברק|": {
+"city": "בני ברק",
+"exact": true,
+"lat": 32.08152,
+"lon": 34.84439
+},
+"shufersal|עכו|": {
+"city": "עכו",
+"exact": true,
+"lat": 32.92817,
+"lon": 35.07564
+},
+"shufersal|עמישב 45|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07309,
+"lon": 34.91161
+},
+"shufersal|עמק איילון פינת|": {},
+"shufersal|עפולה|": {
+"city": "עפולה",
+"exact": true,
+"lat": 32.60756,
+"lon": 35.28909
+},
+"shufersal|פארן 7 רמת אשכול|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.80085,
+"lon": 35.22796
+},
+"shufersal|פייר קניג 35|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.75068,
+"lon": 35.21359
+},
+"shufersal|פלורנטין 27|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.75994,
+"lon": 35.17518
+},
+"shufersal|פנורמה חיפה|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.80716,
+"lon": 34.98736
+},
+"shufersal|פנחס יעקובי 1|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.87994,
+"lon": 34.81232
+},
+"shufersal|פעמי השלום 19|": {},
+"shufersal|פתח תקוה|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.08776,
+"lon": 34.886
+},
+"shufersal|צאלון   21|": {
+"city": "כרמיאל",
+"exact": true,
+"lat": 32.9055,
+"lon": 35.29618
+},
+"shufersal|צבי בורנשטין|": {},
+"shufersal|צביה ויצחק 17|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.73285,
+"lon": 35.1833
+},
+"shufersal|צה\"ל 71, מרכ|": {},
+"shufersal|צומת גלילות|": {
+"city": "",
+"exact": true,
+"lat": 32.14308,
+"lon": 34.81864
+},
+"shufersal|צומת כפר סילבר|": {},
+"shufersal|צומת מצודות|": {},
+"shufersal|צמרות 2|": {
+"city": "לוד",
+"exact": true,
+"lat": 31.95785,
+"lon": 34.88372
+},
+"shufersal|קאמפן 8|": {
+"city": "אילת",
+"exact": true,
+"lat": 29.55428,
+"lon": 34.96607
+},
+"shufersal|קינג ג'ורג' 58|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07528,
+"lon": 34.77633
+},
+"shufersal|קלאוזנר 1|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.18002,
+"lon": 34.87589
+},
+"shufersal|קלר 7|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.80217,
+"lon": 34.98311
+},
+"shufersal|קניון בת ים יוספטל 92|": {
+"city": "בת ים",
+"exact": true,
+"lat": 32.01526,
+"lon": 34.7561
+},
+"shufersal|קניון גליל עליון|": {},
+"shufersal|קניון גני הדרים|": {
+"city": "חדרה",
+"exact": true,
+"lat": 32.41573,
+"lon": 34.95187
+},
+"shufersal|קניון דרורים , בני דרור|": {
+"city": "בני דרור",
+"exact": true,
+"lat": 32.2602,
+"lon": 34.89502
+},
+"shufersal|קניון הצפון , אירית 2|": {},
+"shufersal|קניון חוצות כרמיאל|": {
+"city": "כרמיאל",
+"exact": true,
+"lat": 32.92786,
+"lon": 35.32624
+},
+"shufersal|קניון כוכב הצפון|": {},
+"shufersal|קניון שאול המלך|": {
+"city": "באר שבע",
+"exact": true,
+"lat": 31.25768,
+"lon": 34.7679
+},
+"shufersal|קניון שרונים|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.13264,
+"lon": 34.90185
+},
+"shufersal|קק\"ל 2|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.12258,
+"lon": 34.79461
+},
+"shufersal|קק\"ל 35|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.07476,
+"lon": 34.80659
+},
+"shufersal|קריית אתא|": {
+"city": "קרית אתא",
+"exact": true,
+"lat": 32.80743,
+"lon": 35.11726
+},
+"shufersal|קריית השרון נתניה|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.30442,
+"lon": 34.87323
+},
+"shufersal|קרן היסוד 1 ק.שר|": {},
+"shufersal|קרן היסוד 27|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77336,
+"lon": 35.22005
+},
+"shufersal|ראול וולנברג 9|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78468,
+"lon": 35.21771
+},
+"shufersal|ראש-פינה|": {
+"city": "ראש פינה",
+"exact": true,
+"lat": 32.96822,
+"lon": 35.54382
+},
+"shufersal|רבינוביץ 58|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76364,
+"lon": 35.17665
+},
+"shufersal|רבקה גובר  7|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.10773,
+"lon": 34.87785
+},
+"shufersal|רובע יזרעאל|": {
+"city": "עפולה",
+"exact": true,
+"lat": 32.61489,
+"lon": 35.30991
+},
+"shufersal|רוגוזין  1|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.80649,
+"lon": 34.64371
+},
+"shufersal|רודנסקי 5|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.12064,
+"lon": 34.79274
+},
+"shufersal|רוטשילד 180|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77823,
+"lon": 35.20512
+},
+"shufersal|רוטשילד 49|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.09011,
+"lon": 34.88092
+},
+"shufersal|רוטשילד 65|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06524,
+"lon": 34.77655
+},
+"shufersal|רוטשילד 79|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.96397,
+"lon": 34.797
+},
+"shufersal|רותם מרכ מסחרי ע|": {},
+"shufersal|רח משה יתום  46|": {},
+"shufersal|רח' גוט לוין 48|": {},
+"shufersal|רח' דרויאנוב 5|": {},
+"shufersal|רח' המלאכה 32|": {},
+"shufersal|רח' הרוא\"ה 152|": {},
+"shufersal|רח' התחייה 7, פרדס חנה|": {},
+"shufersal|רח' וולפסון 13|": {},
+"shufersal|רח' חניתה 64|": {},
+"shufersal|רח' יעקב 41|": {},
+"shufersal|רח' יעקב כהן 8|": {},
+"shufersal|רח' מוריה|": {},
+"shufersal|רח' מקס ברוד 34|": {},
+"shufersal|רח' שא - נס 17|": {},
+"shufersal|רח' שדרות התמרים 37|": {},
+"shufersal|רח' שחר 79, ירושלים.|": {},
+"shufersal|רח. ביאליק 76|": {},
+"shufersal|רח.אורן 25 רוממה|": {},
+"shufersal|רח.המלאכה 2|": {},
+"shufersal|רח.הרצל-שד.הגעתו|": {},
+"shufersal|רח.זבולון 4|": {},
+"shufersal|רח.משה שפירא 28|": {},
+"shufersal|רחובות|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.89525,
+"lon": 34.81056
+},
+"shufersal|רחל המשוררת 29|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.97661,
+"lon": 34.76746
+},
+"shufersal|רמת גן הירדן 29|": {
+"city": "רמת גן",
+"exact": true,
+"lat": 32.06072,
+"lon": 34.82836
+},
+"shufersal|רפפורט 6|": {
+"city": "כפר סבא",
+"exact": true,
+"lat": 32.19209,
+"lon": 34.8934
+},
+"shufersal|ש\"י עגנון 18|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.17607,
+"lon": 34.86985
+},
+"shufersal|שאולזון 56|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.78622,
+"lon": 35.17384
+},
+"shufersal|שבט לוי 12|": {
+"city": "פתח תקווה",
+"exact": true,
+"lat": 32.07156,
+"lon": 34.91162
+},
+"shufersal|שד' בן גוריון 84|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08187,
+"lon": 34.77866
+},
+"shufersal|שד' ברוך בוארון1|": {},
+"shufersal|שד' הנשיא 124 מר|": {},
+"shufersal|שד' ויצמן 27|": {},
+"shufersal|שד' יצחק רבין 5|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.96924,
+"lon": 34.77683
+},
+"shufersal|שד' מדע 77|": {},
+"shufersal|שד' מנחם בגין 2|": {},
+"shufersal|שד' משה דין 106|": {},
+"shufersal|שד.אח\"י אילת 20|": {},
+"shufersal|שדרות הרימון|": {
+"city": "שדרות",
+"exact": true,
+"lat": 31.51988,
+"lon": 34.59085
+},
+"shufersal|שדרות ירושלים 122|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.05012,
+"lon": 34.75884
+},
+"shufersal|שדרות ירושלים 15|": {
+"city": "קריית ביאליק",
+"exact": true,
+"lat": 32.82346,
+"lon": 35.08229
+},
+"shufersal|שדרות מנחם בגין 144|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.78351,
+"lon": 34.65259
+},
+"shufersal|שדרות עמק חפר|": {
+"city": "בת חפר",
+"exact": true,
+"lat": 32.33152,
+"lon": 35.01139
+},
+"shufersal|שדרותרבין 9|": {},
+"shufersal|שושנה דמארי 10|": {
+"city": "רמלה",
+"exact": true,
+"lat": 31.91613,
+"lon": 34.86964
+},
+"shufersal|שכונת י\"א כנרת|": {},
+"shufersal|שלום 75 שכונה ג|": {},
+"shufersal|שלמה המלך   12|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07739,
+"lon": 34.77669
+},
+"shufersal|שלמה המלך 55|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08067,
+"lon": 34.77721
+},
+"shufersal|שלמה שבזי 172|": {
+"city": "פרדסיה",
+"exact": true,
+"lat": 32.30275,
+"lon": 34.91177
+},
+"shufersal|שמוטקין 30|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.97632,
+"lon": 34.81246
+},
+"shufersal|שמחה גולן 54|": {
+"city": "חיפה",
+"exact": true,
+"lat": 32.78953,
+"lon": 35.00718
+},
+"shufersal|שמיר|": {
+"city": "מועצה אזורית גליל עליון",
+"exact": true,
+"lat": 33.16389,
+"lon": 35.65917
+},
+"shufersal|שמריהו לוין 2|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.76908,
+"lon": 35.1783
+},
+"shufersal|שמשוןהגיבור 32|": {},
+"shufersal|שערי צדק י-ם|": {},
+"shufersal|שערי תשובה 3|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.05425,
+"lon": 34.77309
+},
+"shufersal|ששת הימים 1|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.80048,
+"lon": 35.23027
+},
+"shufersal|ששת הימים 310|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.80418,
+"lon": 35.23386
+},
+"shufersal|תרצה 19 ר\"ג|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.77778,
+"lon": 35.18566
+},
+"tivtaam|אבן גבירול 164|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.0907,
+"lon": 34.78302
+},
+"tivtaam|אבן גבירול 64|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07966,
+"lon": 34.78149
+},
+"tivtaam|אבן גבירול 71|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08278,
+"lon": 34.78066
+},
+"tivtaam|אהוד קינמון 14|": {
+"city": "בת ים",
+"exact": true,
+"lat": 32.00977,
+"lon": 34.74946
+},
+"tivtaam|אופנהימר 2|": {},
+"tivtaam|אחוזה 269 פארק מול|": {},
+"tivtaam|איינשטיין 10|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.11186,
+"lon": 34.78739
+},
+"tivtaam|אלטלף 1|": {
+"city": "יהוד מונוסון",
+"exact": true,
+"lat": 32.02612,
+"lon": 34.89817
+},
+"tivtaam|ארלוזורוב 149|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.08312,
+"lon": 34.79287
+},
+"tivtaam|בן גוריון 56 פינת בר כוכבא|": {},
+"tivtaam|בן יהודה 130 פינת בן גוריון|": {},
+"tivtaam|בן יהודה 181|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.09045,
+"lon": 34.77397
+},
+"tivtaam|בני גאון 2|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.27602,
+"lon": 34.86235
+},
+"tivtaam|דבורה הנביאה 122|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.11371,
+"lon": 34.84143
+},
+"tivtaam|דולב 14|": {
+"city": "אור יהודה",
+"exact": true,
+"lat": 32.0338,
+"lon": 34.85485
+},
+"tivtaam|דרך שיבא 16|": {},
+"tivtaam|הדובדבן 7|": {
+"city": "הוד השרון",
+"exact": true,
+"lat": 32.15521,
+"lon": 34.90371
+},
+"tivtaam|החרושת 10 מתחם חוצות המפרץ|": {},
+"tivtaam|הטיילת (אחי דקר) 13|": {},
+"tivtaam|המכבים 62 צומת בית דגן|": {},
+"tivtaam|המסגר 37|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06512,
+"lon": 34.78567
+},
+"tivtaam|הרוקמים 26|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.00756,
+"lon": 34.79917
+},
+"tivtaam|השדרה האקדמית 4 בקעת אונו|": {},
+"tivtaam|התחיה 1|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.93189,
+"lon": 34.80977
+},
+"tivtaam|ז'בוטינסקי 45 מתחם סטאר סנטר|": {},
+"tivtaam|חשמונאים 91|": {
+"city": "פרדס חנה-כרכור",
+"exact": true,
+"lat": 32.4741,
+"lon": 34.95886
+},
+"tivtaam|יגאל אלון 94|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06887,
+"lon": 34.794
+},
+"tivtaam|יהודה מכבי 69|": {
+"city": "אבן יהודה",
+"exact": true,
+"lat": 32.27411,
+"lon": 34.89345
+},
+"tivtaam|יצחק נפחא 25 מתחם מבנה|": {},
+"tivtaam|מאז\"ה 40|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06601,
+"lon": 34.77645
+},
+"tivtaam|מחניים 4|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.79643,
+"lon": 35.21878
+},
+"tivtaam|מעלה כמון 3 מתחם ביג|": {},
+"tivtaam|נעמי שמר 15|": {
+"city": "כפר סבא",
+"exact": true,
+"lat": 32.19081,
+"lon": 34.89228
+},
+"tivtaam|סוקולוב 46 כיכר המושבה|": {},
+"tivtaam|סירקין 13|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.07815,
+"lon": 34.8146
+},
+"tivtaam|פנחס רוזן 67|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.11462,
+"lon": 34.82498
+},
+"tivtaam|פנחס רוזן 72|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.11474,
+"lon": 34.82577
+},
+"tivtaam|פרישמן 13|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.07999,
+"lon": 34.7692
+},
+"tivtaam|קיבוץ מזרע|": {},
+"tivtaam|קינג גורג 8|": {},
+"tivtaam|קניון דרורים|": {
+"city": "",
+"exact": true,
+"lat": 32.26016,
+"lon": 34.89386
+},
+"tivtaam|רוטישילד 57|": {},
+"tivtaam|ש\"י עגנון 16|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.17626,
+"lon": 34.86991
+},
+"tivtaam|שדרות המלאכות 12|": {},
+"tivtaam|שדרות ירושלים 4|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.05653,
+"lon": 34.7596
+},
+"tivtaam|שדרות לוי אשכול 30|": {
+"city": "חולון",
+"exact": true,
+"lat": 32.03304,
+"lon": 34.7749
+},
+"tivtaam|תפוצות ישראל 6|": {
+"city": "גבעתיים",
+"exact": true,
+"lat": 32.06075,
+"lon": 34.81489
+},
+"yohananof|unknown|": {},
+"yohananof|אור יהודה|": {
+"city": "אור יהודה",
+"exact": true,
+"lat": 32.027,
+"lon": 34.86299
+},
+"yohananof|אשדות יעקב|": {
+"city": "באר יעקב",
+"exact": true,
+"lat": 31.95159,
+"lon": 34.84444
+},
+"yohananof|בת ים|": {
+"city": "בת ים",
+"exact": true,
+"lat": 32.01546,
+"lon": 34.75053
+},
+"yohananof|דרך מנחם בגין פינת המגנים 57|": {},
+"yohananof|האומן|": {
+"city": "ירושלים",
+"exact": true,
+"lat": 31.74828,
+"lon": 35.21158
+},
+"yohananof|החרושת 10 חוצות המפרץ|": {},
+"yohananof|המלך חסן 1|": {
+"city": "שדרות",
+"exact": true,
+"lat": 31.52505,
+"lon": 34.60359
+},
+"yohananof|זבוטינסקי 27, סטאר סנטר|": {},
+"yohananof|יגאל אלון 57|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06327,
+"lon": 34.79189
+},
+"yohananof|יהודה הלוי 113|": {
+"city": "תל־אביב–יפו",
+"exact": true,
+"lat": 32.06746,
+"lon": 34.77955
+},
+"yohananof|משורר השואה 15|": {
+"city": "ראשון לציון",
+"exact": true,
+"lat": 31.98284,
+"lon": 34.79225
+},
+"yohananof|מתחם גלובוס סנטר, מבקיעים|": {},
+"yohananof|נווה זמר|": {
+"city": "רעננה",
+"exact": true,
+"lat": 32.19547,
+"lon": 34.86621
+},
+"yohananof|נס ציונה|": {
+"city": "נס ציונה",
+"exact": true,
+"lat": 31.92325,
+"lon": 34.79667
+},
+"yohananof|נתניה|": {
+"city": "נתניה",
+"exact": true,
+"lat": 32.32862,
+"lon": 34.85662
+},
+"yohananof|סגולה|": {
+"city": "מועצה אזורית יואב",
+"exact": true,
+"lat": 31.66973,
+"lon": 34.77915
+},
+"yohananof|צומת ביל\"ו|": {
+"city": "כפר ביל״ו ב׳",
+"exact": true,
+"lat": 31.87097,
+"lon": 34.81948
+},
+"yohananof|קהילת ציון 30|": {
+"city": "הרצליה",
+"exact": true,
+"lat": 32.16364,
+"lon": 34.84891
+},
+"yohananof|רחוב אחד העם 19|": {},
+"yohananof|רחוב בעלי המלאכה 2, א.התעשיה|": {},
+"yohananof|רחוב המפוח 11, אזור התעשיה|": {},
+"yohananof|רחוב הפלדה 1|": {},
+"yohananof|רחובות|": {
+"city": "רחובות",
+"exact": true,
+"lat": 31.89525,
+"lon": 34.81056
+},
+"yohananof|שדרות ירושלים פינת נופי חמד|": {},
+"yohananof|שדרות תל חי 93|": {
+"city": "אשדוד",
+"exact": true,
+"lat": 31.76679,
+"lon": 34.63195
+}
+}
