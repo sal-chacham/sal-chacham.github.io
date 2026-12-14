@@ -40,9 +40,19 @@ jobs:
       - name: Collect price files from the chains
         run: |
           CHAINS="${{ github.event.inputs.chains }}"
-          if [ -n "$CHAINS" ]; then python collector/collect.py --chains "$CHAINS"; else python collector/collect.py; fi
-          echo "### Files downloaded" >> $GITHUB_STEP_SUMMARY
-          for d in dumps/*/; do echo "- $(basename $d): $(ls $d | wc -l) files" >> $GITHUB_STEP_SUMMARY; done
+          # victory, carrefour and hazihinam block non-Israeli servers: they come from the Google Cloud job in gcp/
+          if [ -z "$CHAINS" ]; then CHAINS="shufersal,ramilevy,osherad,tivtaam,yohananof"; fi
+          python collector/collect.py --chains "$CHAINS"
+
+      - name: Add the files collected in Israel (Google Cloud, Tel Aviv)
+        if: vars.IL_DUMPS_URL != ''
+        run: |
+          mkdir -p dumps-il
+          if curl -fsSL "${{ vars.IL_DUMPS_URL }}" -o il.tar.gz && tar xzf il.tar.gz -C dumps-il; then
+            python collector/merge_il.py dumps-il dumps
+          else
+            echo "could not download the Israeli files"
+          fi
 
       - name: Find branch locations
         run: python collector/geocode.py

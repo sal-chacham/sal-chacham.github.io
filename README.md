@@ -19,3 +19,8 @@ python tests/make_fixtures.py /tmp/dumps_test     # נתונים מזויפים,
 python collector/build.py --dumps /tmp/dumps_test --out site/data
 python -m http.server -d site 8000
 ```
+
+## ויקטורי, קרפור וחצי חינם
+שלוש הרשתות האלה חוסמות שרתים מחוץ לישראל (כולל GitHub). לכן הן נאספות כל בוקר ב-04:30 על ידי Cloud Run Job ב-Google Cloud, באזור תל אביב (`gcp/`). הקבצים נשמרים בדלי (bucket), וה-workflow היומי מוריד אותם מהכתובת שבמשתנה `IL_DUMPS_URL` (Settings ← Secrets and variables ← Actions ← Variables).
+התקנה חד-פעמית: ב-Cloud Shell של הפרויקט מריצים
+`git clone https://github.com/sal-chacham/sal-chacham.github.io && cd sal-chacham.github.io && bash gcp/setup.sh`
