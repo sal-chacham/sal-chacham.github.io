@@ -396,7 +396,7 @@ function drawShop() {
   for (const r of S.catalog.products) if (av.has(r[0])) { counts[r[6]] = (counts[r[6]] || 0) + 1; all++; }
   const cats = [{ id: "all", name: "כל המוצרים", icon: "🛒" }, ...S.catalog.cats];
   const catName = cats.find(c => c.id === S.cat)?.name;
-  const quickWords = ["חלב", "ביצים", "לחם", "עגבניות", "מלפפון", "גבינה", "אורז", "שמן", "קפה", "נייר טואלט"];
+  const quickWords = ["חלב", "ביצים", "לחם", "גבינה", "יוגורט", "פסטה", "אורז", "שמן", "קפה", "נייר טואלט"];
   holder.innerHTML = `<div class="shop">
     <nav class="cats" aria-label="קטגוריות"><h3>מה ברשימה שלך?</h3>${cats.map(c => `<button class="cat ${S.cat === c.id ? "active" : ""}" data-action="cat" data-cat="${c.id}"><span class="ic">${c.icon}</span>${esc(c.name)}<span class="n">${(c.id === "all" ? all : counts[c.id] || 0).toLocaleString("he-IL")}</span></button>`).join("")}</nav>
     <section>

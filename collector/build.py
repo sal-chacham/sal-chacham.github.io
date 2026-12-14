@@ -387,14 +387,20 @@ def build(dumps, out, geocache_path):
         print(f"[build] {chain}: {n_ok} stores with prices", flush=True)
 
     # catalog
+    # fruit & vegetables are left out: every chain names them differently, so they can't be compared well
+    SKIP_CATS = {"produce"}
+    cats_out = [c for c in CATEGORIES if c["id"] not in SKIP_CATS]
     cat_rows = []
     for code, p in products.items():
+        cat = categorize(p["name"], p["brand"])
+        if cat in SKIP_CATS:
+            continue
         amount, base = unit_amount(p["qty"], p["unit"])
         size = ""
         if p["qty"]:
             q = int(p["qty"]) if float(p["qty"]).is_integer() else p["qty"]
             size = f"{q} {p['unit']}".strip()
-        cat_rows.append([code, p["name"], p["brand"], size, amount, base, categorize(p["name"], p["brand"]),
+        cat_rows.append([code, p["name"], p["brand"], size, amount, base, cat,
                          sorted(product_chains[code]), 1 if p["w"] else 0])
     # products sold by more chains first, then by name
     order = {c["id"]: i for i, c in enumerate(CATEGORIES)}
@@ -411,7 +417,7 @@ def build(dumps, out, geocache_path):
 
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "catalog.json"), "w", encoding="utf-8") as fh:
-        json.dump({"cats": CATEGORIES, "fields": ["code", "name", "brand", "size", "amount", "base", "cat", "chains", "weighted"],
+        json.dump({"cats": cats_out, "fields": ["code", "name", "brand", "size", "amount", "base", "cat", "chains", "weighted"],
                    "products": cat_rows}, fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "stores.json"), "w", encoding="utf-8") as fh:
         json.dump(stores_out, fh, ensure_ascii=False, separators=(",", ":"))
