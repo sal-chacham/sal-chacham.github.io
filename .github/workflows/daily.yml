@@ -68,11 +68,14 @@ jobs:
           python -c "import json,collections;s=json.load(open('site/data/stores.json'));print('no city',sum(1 for x in s if not x['city']),'no location',sum(1 for x in s if x['lat'] is None));print(collections.Counter(x['city'] for x in s).most_common(25))"
           du -sh site/data
 
+      - name: Product photos (Open Food Facts)
+        run: python collector/images.py
+
       - name: Save new branch locations
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add collector/geocache.json collector/cities.json 2>/dev/null || git add collector/geocache.json
+          git add collector/geocache.json collector/cities.json collector/images.json 2>/dev/null || git add collector/geocache.json
           git diff --cached --quiet || (git commit -m "Update branch locations" && git push)
 
       - uses: actions/configure-pages@v5

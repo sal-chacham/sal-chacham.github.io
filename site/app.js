@@ -13,7 +13,7 @@ const S = {
   club: saved.club || false,             // include club-only promotions
   splitKm: saved.splitKm ?? 3,
   mode: "single",
-  cat: "all", q: "", quick: "", sort: "pop", shown: 48,
+  cat: "all", sub: "", q: "", quick: "", sort: "pop", shown: 48,
   meta: null, stores: [], catalog: null, byCode: new Map(),
   priceFiles: new Map(), promoFiles: new Map(), loading: null,
 };
@@ -55,10 +55,16 @@ async function loadBase() {
   S.meta = meta; S.stores = stores;
   if (S.chains) S.chains = S.chains.filter(c => meta.chains[c]);
 }
+// product photos by barcode (Open Food Facts); a card without one keeps its category icon
+async function loadImages() {
+  if (!loadImages.p) loadImages.p = getJSON("data/img.json").then(j => { S.img = j; }).catch(() => { S.img = { img: {} }; });
+  return loadImages.p;
+}
 async function loadCatalog() {
   if (S.catalog) return S.catalog;
   if (!loadCatalog.p) loadCatalog.p = getJSON("data/catalog.json").then(c => {
     S.catalog = c;
+    loadImages().then(() => { if (lastAvail) drawShop(); });
     c.products.forEach((r, i) => { r.i = i; S.byCode.set(r[0], r); });
     return c;
   });
@@ -320,7 +326,7 @@ function productCard(r, av, stores) {
     ? `<span class="stepper"><button data-action="dec" data-code="${esc(p.code)}" aria-label="פחות">−</button><span>${qty}</span><button data-action="inc" data-code="${esc(p.code)}" aria-label="עוד">+</button></span>`
     : `<button class="add" data-action="inc" data-code="${esc(p.code)}" aria-label="הוספה לסל">+</button>`;
   return `<article class="prod">${bp ? '<span class="badge">מבצע בסניף</span>' : ""}
-    <div class="img" aria-hidden="true">${cat?.icon || "📦"}</div>
+    <div class="img" aria-hidden="true">${S.img?.img[p.code] ? `<img src="${esc(S.img.base + S.img.img[p.code])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${cat?.icon || "📦"}'))">` : (cat?.icon || "📦")}</div>
     <div class="brand">${esc(p.brand)}</div><div class="name">${esc(p.name)}</div><div class="size">${esc(p.size)}</div>
     ${a ? `<div class="from">הכי זול באזור${bp ? " (כולל מבצע)" : ""}</div><div class="price-row"><span class="price">${ils(Math.min(a.min, ...rows.map(r => r.deal?.unit ?? 1e9)))}</span>${ctrl}</div>
       <div class="unitp">${unitPrice(p, a.min)}</div>` : `<div class="price-row"><span class="na">לא נמכר בסניפים שבחרתם</span>${ctrl}</div>`}
@@ -328,12 +334,49 @@ function productCard(r, av, stores) {
     ${a ? `<button class="report" data-action="detail" data-code="${esc(p.code)}">מחירים ב-${a.n} סניפים שנטענו ›</button>` : ""}
   </article>`;
 }
-function filtered(av) {
+
+// sub-categories: chips shown under each category, matched at a word start in the product name
+const SUBS = {
+  dairy: { "חלב": "חלב", "ביצים": "ביצים,ביצה", "גבינות צהובות": "צהובה,עמק,גאודה,מוצרלה,פרמזן,צ'דר,אמנטל,פרוסות גבינה", "קוטג' וגבינה לבנה": "קוטג',גבינה לבנה,לבנה,ריקוטה,שמנת לבישול,קממבר", "יוגורט ומעדנים": "יוגורט,מעדן,פודינג,דני,מילקי,אקטיביה,יופלה", "שמנת וחמאה": "שמנת,חמאה,מרגרינה", "משקאות חלב": "שוקו,משקה חלב,קפה קר,חלב סויה,משקה סויה,משקה שקדים,משקה שיבולת" },
+  meat: { "עוף": "עוף,חזה,שוקיים,כרעיים,כנפיים,פרגית,פרגיות", "הודו": "הודו", "בקר": "בקר,אנטריקוט,סינטה,פילה,צלי,אסאדו,טחון,המבורגר", "כבש": "כבש,טלה", "דגים": "דג,דגים,סלמון,טונה,אמנון,דניס,לברק,בורי,מושט,פילה דג,קוד", "נקניקים ונקניקיות": "נקניק,נקניקיות,נקניקייה,פסטרמה,סלמי,קבנוס", "שניצל וקציצות": "שניצל,קציצות,נאגטס" },
+  bread: { "לחם": "לחם,לחמניות,לחמנייה,באגט,בגט", "פיתות": "פיתה,פיתות,לאפה,טורטיה,טורטייה", "חלות": "חלה,חלות", "עוגות ועוגיות": "עוגה,עוגת,עוגיות,עוגייה,מאפה,רוגלך,קרואסון,בורקס", "פריכיות וקרקרים": "פריכיות,פריכית,קרקר,קרקרים,פתית,פתיתים" },
+  salads: { "חומוס וטחינה": "חומוס,טחינה", "סלטים": "סלט,חציל,מטבוחה,כרוב,אבוקדו", "ממרחים": "ממרח,פסטו", "אוכל מוכן": "מוכן,קוגל,פשטידה,סושי" },
+  frozen: { "ירקות קפואים": "ירקות,אפונה,שעועית,תירס,ברוקולי,כרובית,תרד,במיה", "צ'יפס ותפו\"א": "צ'יפס,תפו\"א,תפוחי אדמה,פירה", "בצקים ופיצות": "בצק,פיצה,מלאווח,ג'חנון,בורקס,פילו", "שניצל וקציצות": "שניצל,נאגטס,קציצות,המבורגר,טבעול", "גלידות וקינוחים": "גלידה,ארטיק,שלגון,קרטיב,סורבה,מגנום", "דגים ועוף קפואים": "דג,דגים,עוף,חזה,פילה" },
+  pasta: { "פסטה": "פסטה,ספגטי,פנה,פוזילי,לזניה,אטריות,נודלס,מקרוני", "אורז": "אורז", "קטניות": "עדשים,חומוס יבש,שעועית,אפונה,גריסים,פול", "קוסקוס ובורגול": "קוסקוס,בורגול,פתיתים,קינואה,כוסמת" },
+  cooking: { "שמן": "שמן", "תבלינים": "תבלין,פפריקה,כמון,כורכום,פלפל שחור,מלח,אבקת מרק,מרק", "רטבים": "רוטב,קטשופ,מיונז,חרדל,סויה,ויניגרט,חומץ", "שימורים": "שימורי,טונה,תירס,זיתים,מלפפונים,רסק,עגבניות מרוסקות", "אפייה": "קמח,סוכר,שמרים,אבקת אפייה,וניל,קקאו,סוכריות צבעוניות", "דבש וממרחים": "דבש,ריבה,ממרח,חמאת בוטנים,נוטלה,סילאן" },
+  coffee: { "קפה": "קפה,נס,נמס,אספרסו,קפסולות,טורקי", "תה": "תה,חליטה,ויסוצקי", "דגני בוקר": "דגני,קורנפלקס,גרנולה,שיבולת,כריות,מוזלי,קוואקר", "סוכר וממתיקים": "סוכר,ממתיק,סוכרזית,סטיביה" },
+  snacks: { "שוקולד": "שוקולד,פסק זמן,קליק,כיף כף,מקופלת,טוויקס,קינדר", "במבה וביסלי": "במבה,ביסלי,אפרופו,דוריטוס,צ'יפס,תפוצ'יפס,צ'יטוס", "עוגיות וופלים": "עוגיות,עוגייה,וופל,וופלים,בייגלה,קרקר", "סוכריות ומסטיקים": "סוכריות,סוכרייה,מסטיק,גומי,מרשמלו,טופי", "פיצוחים ופירות יבשים": "פיצוחים,גרעינים,בוטנים,שקדים,אגוזי,קשיו,פיסטוק,צימוקים,תמרים,משמש" },
+  drinks: { "מים": "מים,סודה,נביעות,מי עדן", "שתייה קלה": "קולה,ספרייט,פאנטה,שוופס,פפסי,מוגז,תפוזינה,זירו", "מיצים": "מיץ,פריגת,פרי,נקטר,ספרינג", "תרכיזים": "תרכיז,פטל,סירופ", "משקאות אנרגיה": "אנרגיה,רד בול,XL,בלו" },
+  wine: { "יין": "יין,קברנה,מרלו,שרדונה,רוזה,מוסקטו,סוביניון", "בירה": "בירה,גולדסטאר,קרלסברג,הייניקן,טובורג,מכבי,קורונה", "משקאות חריפים": "וודקה,ויסקי,ערק,רום,ליקר,ג'ין,טקילה,קוניאק" },
+  baby: { "חיתולים": "חיתולים,חיתול,האגיס,פמפרס,טיטולים", "מטרנה ותמ\"ל": "מטרנה,סימילאק,נוטרילון,תמ\"ל,תמל", "מגבונים": "מגבונים,מגבון", "מזון תינוקות": "מחית,דייסה,גרבר" },
+  cleaning: { "כביסה": "כביסה,מרכך,אריאל,פרסיל,סנו מקסימה,טייד,בד", "כלים": "כלים,פיירי,מדיח,טבליות,פיניש", "ניקוי הבית": "ניקוי,אקונומיקה,מסיר,אסלה,רצפה,חלונות,מנקה,סנו,ג'יט", "שקיות אשפה": "שקיות אשפה,שקית אשפה,שקיות", "מטליות וספוגים": "מטליות,מטלית,ספוג,ספוגים,סקוץ'" },
+  paper: { "נייר טואלט": "נייר טואלט,טואלט", "מגבות נייר": "מגבות,מגבת נייר,נייר סופג", "ממחטות": "ממחטות,טישו", "חד פעמי": "חד פעמי,צלחות,כוסות,מזלגות,סכו\"ם,נייר כסף,נייר אפייה,ניילון נצמד" },
+  pharm: { "שמפו ומרכך": "שמפו,מרכך שיער,מסכה לשיער,ג'ל לשיער", "סבון ותחליב רחצה": "סבון,תחליב רחצה,ג'ל רחצה", "היגיינת הפה": "משחת שיניים,מברשת שיניים,מי פה,קולגייט,סנסודין", "דאודורנט": "דאודורנט,אנטיפרספירנט,ספריי גוף", "גילוח": "גילוח,סכין,סכיני,ג'ילט", "קרמים": "קרם,תחליב גוף,ניוואה", "היגיינה נשית": "תחבושות,טמפונים,מגן תחתון,אולוויז" },
+  home: { "כלי מטבח": "מחבת,סיר,קערה,צלחת,כוס,סכין,מגש", "אחסון": "קופסה,קופסת,קופסאות,שקיות הקפאה,צנצנת", "סוללות ונורות": "סוללות,סוללה,נורה,נורת", "נרות וגפרורים": "נר,נרות,גפרורים,מצית" },
+  pets: { "אוכל לכלבים": "כלב,כלבים,דוג", "אוכל לחתולים": "חתול,חתולים,קאט,חול לחתולים" },
+};
+const _subRe = {};
+function subRe(words) {
+  return _subRe[words] || (_subRe[words] = new RegExp(`(?:^|[^א-ת])(?:[והבלמש]|וה|שה|מה|לה|בה)?(?:${words.split(",").map(w => w.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "i"));
+}
+function subChips(av) {
+  const subs = SUBS[S.cat];
+  if (!subs) return ["חלב", "ביצים", "לחם", "גבינה", "יוגורט", "פסטה", "אורז", "שמן", "קפה", "נייר טואלט"]
+    .map(w => `<button data-action="quickq" data-q="${w}" class="${S.q === w ? "on" : ""}">${w}</button>`).join("");
+  const base = filtered(av, true);
+  return `<button data-action="sub" data-sub="" class="${!S.sub ? "on" : ""}">הכול</button>` + Object.entries(subs).map(([label, words]) => {
+    const n = base.filter(r => subRe(words).test(r[1])).length;
+    return n ? `<button data-action="sub" data-sub="${esc(label)}" class="${S.sub === label ? "on" : ""}">${esc(label)} <small>${n.toLocaleString("he-IL")}</small></button>` : "";
+  }).join("");
+}
+function filtered(av, noSub) {
   const q = S.q.trim().toLowerCase();
   const words = q.split(/\s+/).filter(Boolean);
   let rows = S.catalog.products.filter(r => av.has(r[0]));
   if (S.cat !== "all") rows = rows.filter(r => r[6] === S.cat);
   if (S.quick === "promo") rows = rows.filter(r => av.get(r[0]).promoStores);
+  const sub = SUBS[S.cat]?.[S.sub];
+  if (sub && !noSub) rows = rows.filter(r => subRe(sub).test(r[1]));
   if (words.length) rows = rows.filter(r => {
     const hay = (r[1] + " " + r[2] + " " + r[0]).toLowerCase();
     return words.every(w => hay.includes(w));
@@ -396,7 +439,6 @@ function drawShop() {
   for (const r of S.catalog.products) if (av.has(r[0])) { counts[r[6]] = (counts[r[6]] || 0) + 1; all++; }
   const cats = [{ id: "all", name: "כל המוצרים", icon: "🛒" }, ...S.catalog.cats];
   const catName = cats.find(c => c.id === S.cat)?.name;
-  const quickWords = ["חלב", "ביצים", "לחם", "גבינה", "יוגורט", "פסטה", "אורז", "שמן", "קפה", "נייר טואלט"];
   holder.innerHTML = `<div class="shop">
     <nav class="cats" aria-label="קטגוריות"><h3>מה ברשימה שלך?</h3>${cats.map(c => `<button class="cat ${S.cat === c.id ? "active" : ""}" data-action="cat" data-cat="${c.id}"><span class="ic">${c.icon}</span>${esc(c.name)}<span class="n">${(c.id === "all" ? all : counts[c.id] || 0).toLocaleString("he-IL")}</span></button>`).join("")}</nav>
     <section>
@@ -404,7 +446,7 @@ function drawShop() {
       <select class="input mobile-cats" data-action="catsel">${cats.map(c => `<option value="${c.id}" ${S.cat === c.id ? "selected" : ""}>${c.icon} ${esc(c.name)}</option>`).join("")}</select>
       <div class="searchbar"><div class="search">${icon("search")}<input class="input" id="q" placeholder="מה הסר בבית? חפשו מוצר, מותג או ברקוד" value="${esc(S.q)}" autocomplete="off"></div>
         <select class="input sortsel" id="sort"><option value="pop" ${S.sort === "pop" ? "selected" : ""}>נמכרים בהכי הרבה רשתות</option><option value="price" ${S.sort === "price" ? "selected" : ""}>מחיר נמוך</option><option value="name" ${S.sort === "name" ? "selected" : ""}>לפי שם</option></select></div>
-      <div class="quick">${quickWords.map(w => `<button data-action="quickq" data-q="${w}" class="${S.q === w ? "on" : ""}">${w}</button>`).join("")}<button data-action="quickpromo" class="${S.quick === "promo" ? "on" : ""}">✧ רק מבצעים</button></div>
+      <div class="quick">${subChips(av)}<button data-action="quickpromo" class="${S.quick === "promo" ? "on" : ""}">✧ רק מבצעים</button></div>
       <div class="products">${rows.slice(0, S.shown).map(r => productCard(r, av, stores)).join("") || `<div class="empty" style="grid-column:1/-1">לא נמצאו מוצרים. נסו מילה אחרת.</div>`}</div>
       ${rows.length > S.shown ? `<div class="more"><button class="btn btn-outline" data-action="more">עוד מוצרים (${(rows.length - S.shown).toLocaleString("he-IL")})</button></div>` : ""}
     </section>
@@ -595,7 +637,8 @@ document.addEventListener("click", e => {
     case "dec": if (S.basket[code] > 1) S.basket[code]--; else delete S.basket[code]; refreshBasketUI(); break;
     case "rm": delete S.basket[code]; refreshBasketUI(); break;
     case "clear": S.basket = {}; refreshBasketUI(); break;
-    case "cat": S.cat = el.dataset.cat; S.shown = 48; drawShop(); break;
+    case "cat": S.cat = el.dataset.cat; S.sub = ""; S.shown = 48; drawShop(); break;
+    case "sub": S.sub = el.dataset.sub; S.shown = 48; drawShop(); break;
     case "quickq": S.q = S.q === el.dataset.q ? "" : el.dataset.q; S.shown = 48; drawShop(); break;
     case "quickpromo": S.quick = S.quick === "promo" ? "" : "promo"; S.shown = 48; drawShop(); break;
     case "more": { const sy = scrollY; S.shown += 48; drawShop(); scrollTo(0, sy); break; }
@@ -628,7 +671,7 @@ document.addEventListener("change", e => {
   } else if (t.dataset.chain !== undefined) {
     W.chains = t.checked ? [...new Set([...(W.chains || []), t.dataset.chain])] : (W.chains || []).filter(x => x !== t.dataset.chain);
     drawWizard();
-  } else if (t.dataset.action === "catsel") { S.cat = t.value; S.shown = 48; drawShop(); }
+  } else if (t.dataset.action === "catsel") { S.cat = t.value; S.sub = ""; S.shown = 48; drawShop(); }
 });
 document.addEventListener("input", e => {
   if (e.target.id === "cityQ") { W.q = e.target.value; drawWizard(); }
