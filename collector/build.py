@@ -35,7 +35,26 @@ FOLDERS = {
     "yohananof": ["Yohananof"],
 }
 
-NAME_RE = re.compile(r"(pricefull|promofull|stores?)(\d{13})-(?:(\d+)-)?(\d{8,14})", re.I)
+NAME_RE = re.compile(r"(pricefull|promofull|stores?)(\d{13})((?:-\d+)+)", re.I)
+
+
+def parse_name(base):
+    """Split a chain file name into (kind, chain id, store id, timestamp).
+
+    Seen in the wild: PriceFull<chain>-<store>-<YYYYMMDDHHMM>, PriceFull<chain>-<sub>-<store>-<YYYYMMDD>-<HHMMSS>,
+    Stores<chain>-<YYYYMMDDHHMM>, Stores<chain>-000-<YYYYMMDDHHMM>.
+    """
+    m = NAME_RE.search(base)
+    if not m:
+        return None
+    kind, chain_id, rest = m.groups()
+    parts = [x for x in rest.split("-") if x]
+    di = next((i for i, x in enumerate(parts) if len(x) >= 8 and x.startswith("20")), None)
+    if di is None:
+        return None
+    stamp = "".join(parts[di:])[:14]
+    store = parts[di - 1] if di >= 1 else ""
+    return kind.lower(), chain_id, store, stamp
 INTERNAL = {}  # (chain, internal code) -> product key, so promotions can find name-matched items
 PARSER = etree.XMLParser(recover=True, huge_tree=True, remove_blank_text=True)
 
@@ -113,13 +132,15 @@ def norm_city(city):
 def index_files(dumps, chain):
     """Latest Stores file, and latest PriceFull / PromoFull per store."""
     stores_files, price, promo = [], {}, {}
+    oldest = (dt.date.today() - dt.timedelta(days=4)).strftime("%Y%m%d")
     for folder in FOLDERS[chain]:
         for path in glob.glob(os.path.join(dumps, folder, "*")):
-            m = NAME_RE.search(os.path.basename(path))
-            if not m:
+            parsed = parse_name(os.path.basename(path))
+            if not parsed:
                 continue
-            kind, _chain_id, store, stamp = m.groups()
-            kind = kind.lower()
+            kind, _chain_id, store, stamp = parsed
+            if stamp[:8] < oldest:  # stale files some servers still list
+                continue
             if kind.startswith("store"):
                 stores_files.append((stamp, path))
                 continue
@@ -132,8 +153,8 @@ def index_files(dumps, chain):
 
 
 def stamp_date(path):
-    m = NAME_RE.search(os.path.basename(path))
-    s = m.group(4) if m else ""
+    parsed = parse_name(os.path.basename(path))
+    s = parsed[3] if parsed else ""
     return f"{s[0:4]}-{s[4:6]}-{s[6:8]}" if len(s) >= 8 else ""
 
 
