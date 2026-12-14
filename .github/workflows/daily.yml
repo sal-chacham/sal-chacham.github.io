@@ -76,7 +76,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add collector/geocache.json collector/cities.json collector/images.json 2>/dev/null || git add collector/geocache.json
-          git diff --cached --quiet || (git commit -m "Update branch locations" && git push)
+          git diff --cached --quiet || (git commit -m "Update branch locations" && (git push || (git pull --rebase && git push)))
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

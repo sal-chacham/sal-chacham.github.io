@@ -14,7 +14,7 @@ import time
 import requests
 
 IMG_BASE = "https://images.openfoodfacts.org/images/products/"
-API = "https://world.openfoodfacts.org/api/v2/search"
+API = "https://world.openfoodfacts.org/cgi/search.pl"
 UA = "sal-chacham-price-compare/1.0 (open-source price comparison)"
 CACHE = "collector/images.json"
 
@@ -22,7 +22,8 @@ CACHE = "collector/images.json"
 def fetch_all():
     out, page = {}, 1
     while True:
-        params = {"countries_tags_en": "israel", "fields": "code,image_front_small_url,image_small_url",
+        params = {"action": "process", "json": 1, "tagtype_0": "countries", "tag_contains_0": "contains",
+                  "tag_0": "israel", "fields": "code,image_front_small_url,image_small_url",
                   "page_size": 1000, "page": page}
         for attempt in range(4):
             try:
@@ -42,7 +43,7 @@ def fetch_all():
             if code and url.startswith(IMG_BASE):
                 out[code] = url[len(IMG_BASE):]
         print(f"[images] page {page}: {len(prods)} products, {len(out)} with a photo (of {data.get('count')})", flush=True)
-        if len(prods) < 1000:
+        if not prods or page * len(prods) >= int(data.get("count") or 0) or page >= 200:
             return out
         page += 1
         time.sleep(7)  # search API allows 10 requests a minute
