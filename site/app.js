@@ -64,7 +64,9 @@ async function loadCatalog() {
   });
   return loadCatalog.p;
 }
-const P = r => ({ code: r[0], name: r[1], brand: r[2], size: r[3], amount: r[4], base: r[5], cat: r[6], chains: r[7], weighted: r[8] });
+// chain files often glue numbers to words ("קוטג5%מהדרין250גר"): add spaces for reading
+const pretty = n => String(n || "").replace(/(\d)(?=[א-ת])/g, "$1 ").replace(/([א-ת])(?=\d)/g, "$1 ").replace(/\s+/g, " ").trim();
+const P = r => ({ code: r[0], name: pretty(r[1]), brand: r[2], size: r[3], amount: r[4], base: r[5], cat: r[6], chains: r[7], weighted: r[8] });
 
 function selectedStores() {
   const chains = S.chains;
@@ -269,6 +271,13 @@ function availability(stores) {
   }
   return av;
 }
+// Short, uniform wording for a deal, whatever the chain wrote in its description.
+function promoLabel(p) {
+  if (p.k === "bundle") return p.q > 1 ? `${p.q} ב-${ils(p.v)}` : `במבצע ${ils(p.v)}`;
+  if (p.k === "plus") return `${p.v}+${p.q - p.v}`;
+  if (p.k === "pct") return `${p.v}% הנחה${p.q > 1 ? ` מ-${p.q} יח'` : ""}`;
+  return p.t || "מבצע";
+}
 // For one product: per chain, the cheapest shelf price and the best deal in the selected branches.
 function chainRows(code, stores) {
   const by = new Map();
@@ -294,7 +303,7 @@ function chainTable(rows) {
     const eff = Math.min(r.min, r.deal?.unit ?? 1e9);
     return `<div class="crow ${Math.abs(eff - best) < 0.005 ? "win" : ""}"><span class="cn">${chainDot(r.c)}${esc(chainName(r.c))}</span>
       <span class="cp">${r.deal ? `<s>${ils(r.min)}</s>` : ils(r.min)}</span>
-      ${r.deal ? `<span class="cd" title="${esc(r.deal.p.t)}">✧ ${esc(r.deal.p.t)}${r.deal.p.c ? " · מועדון" : ""}<b>${ils(r.deal.unit)} ליח'</b></span>` : ""}</div>`;
+      ${r.deal ? `<span class="cd" title="${esc(r.deal.p.t)}">✧ ${esc(promoLabel(r.deal.p))}${r.deal.p.c ? " · מועדון" : ""}<b>${ils(r.deal.unit)} ליח'</b></span>` : ""}</div>`;
   }).join("")}</div>`;
 }
 function unitPrice(prod, price) {
@@ -423,7 +432,7 @@ function openDetail(code) {
   $("#modalBody").innerHTML = `<button class="close" data-action="close" aria-label="סגירה">✕</button>
     <div class="small muted">${esc(p.brand)} · ברקוד ${esc(p.code)}</div><h2>${esc(p.name)}</h2><p class="lead">${esc(p.size)} · מחיר מדף לפי סניף, מהזול ליקר. מבצעים מופיעים מתחת למחיר.</p>
     <table class="pricetable">${rows.map(x => `<tr><td>${chainDot(x.s.c)} <b>${esc(chainName(x.s.c))}</b> · ${esc(x.s.n)}<div class="small muted">${esc(x.s.a)}${x.s.city ? ", " + esc(x.s.city) : ""} · מחירון ${fmtDate(x.s.d)}</div>
-      ${x.promos.map(pr => `<div class="small" style="color:var(--green)">✧ ${esc(pr.t)}${pr.c ? " (מועדון)" : ""}${pr.e ? ` · עד ${fmtDate(pr.e)}` : ""}</div>`).join("")}</td>
+      ${x.promos.map(pr => `<div class="small" style="color:var(--green)">✧ ${pr.k !== "info" ? `<b>${esc(promoLabel(pr))}</b> · ` : ""}${esc(pr.t)}${pr.c ? " (מועדון)" : ""}${pr.e ? ` · עד ${fmtDate(pr.e)}` : ""}</div>`).join("")}</td>
       <td class="pp">${ils(x.l.price)}<div class="small muted" style="font-weight:400">${unitPrice(p, x.l.price)}</div></td></tr>`).join("")}</table>`;
   $("#modal").hidden = false;
 }
@@ -447,9 +456,9 @@ function resultCard(res, rank, bestTotal) {
 }
 function linesHtml(lines) {
   return lines.map(l => {
-    const r = S.byCode.get(l.code); const name = r ? r[1] : l.code;
+    const r = S.byCode.get(l.code); const name = r ? pretty(r[1]) : l.code;
     if (l.missing) return `<div class="line missing"><span>${esc(name)} × ${l.n}</span><span></span><span class="p">לא נמכר כאן</span></div>`;
-    return `<div class="line"><span>${esc(name)} × ${l.n}${l.promo ? `<div class="pr">✧ ${esc(l.promo.t)}</div>` : ""}</span><span class="small muted">${ils(l.price)} ליח'</span>
+    return `<div class="line"><span>${esc(name)} × ${l.n}${l.promo ? `<div class="pr">✧ ${esc(promoLabel(l.promo))} · ${esc(l.promo.t)}</div>` : ""}</span><span class="small muted">${ils(l.price)} ליח'</span>
       <span class="p">${l.promo ? `<s>${ils(l.full)}</s>` : ""}${ils(l.total)}</span></div>`;
   }).join("");
 }
@@ -601,7 +610,7 @@ document.addEventListener("click", e => {
     case "open-basket": S.basket = { ...S.baskets[+el.dataset.i].items }; persist(); updateChrome(); location.hash = "#compare"; break;
     case "del-basket": S.baskets.splice(+el.dataset.i, 1); persist(); renderHome(); break;
     case "copy": {
-      const text = Object.entries(S.basket).map(([c, n]) => `${S.byCode.get(c)?.[1] || c} × ${n}`).join("\n");
+      const text = Object.entries(S.basket).map(([c, n]) => `${pretty(S.byCode.get(c)?.[1] || c)} × ${n}`).join("\n");
       navigator.clipboard?.writeText(text).then(() => toast("הסל הועתק"), () => toast("לא הצלחנו להעתיק"));
       break;
     }

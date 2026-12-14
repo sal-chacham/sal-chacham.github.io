@@ -232,7 +232,16 @@ BUNDLE_RE = re.compile(r"(\d+)\s*(?:יח['׳]?|יחידות|ב?מוצרים|פר
 PLUS_RE = re.compile(r"(\d+)\s*\+\s*(\d+)")
 
 
+PCT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%")
+
+
 def read_promos(path, chain, today):
+    """Promotions of one branch.
+
+    Two layouts exist. In the current one (2025+) the discount sits on each PromotionItem
+    (MinQty, DiscountedPrice, DiscountRate); in the older one it sits on the Promotion.
+    DiscountedPrice is the price for MinQty units together ("3 ב-10" -> MinQty 3, DiscountedPrice 10).
+    """
     root = parse(path)
     if root is None:
         return {}, {}
@@ -241,14 +250,17 @@ def read_promos(path, chain, today):
         f = fields(el)
         if "promotionid" not in f:
             continue
-        end = (f.get("promotionenddate") or "")[:10]
+        end = (f.get("promotionenddatetime") or f.get("promotionenddate") or "")[:10]
         if end and end < today:
             continue
-        pid = f["promotionid"]
-        codes, clubs, gift = [], set(), False
+        start = (f.get("promotionstartdatetime") or f.get("promotionstartdate") or "")[:10]
+        if start and start > today:
+            continue
+        pid = f["promotionid"].lstrip("0") or f["promotionid"]
+        codes, clubs, gift, item_terms, min_purchase = [], set(), False, {}, 0.0
         for d in el.iter():
             name = local(d.tag)
-            if name == "itemcode" and d.text:
+            if name == "itemcode" and d.text and d.text.strip().strip("0"):
                 parent = fields(d.getparent())
                 if parent.get("isgiftitem") == "1":
                     gift = True
@@ -257,43 +269,52 @@ def read_promos(path, chain, today):
                 c = INTERNAL.get((chain, raw)) or norm_code(d.text, parent.get("itemtype"), chain)
                 if c:
                     codes.append(c)
+                if not item_terms and (parent.get("discountedprice") or parent.get("discountrate")):
+                    item_terms = parent
             elif name == "clubid" and d.text and d.text.strip():
-                clubs.add(d.text.strip())
+                m = re.match(r"\s*(\d+)", d.text)  # e.g. "0 - כלל הלקוחות"
+                clubs.add(m.group(1) if m else d.text.strip())
+            elif name == "minpurchaseamount":
+                min_purchase = max(min_purchase, num(d.text, 0) or 0)
         if not codes:
             continue
+        terms = {**{k: v for k, v in f.items() if v}, **{k: v for k, v in item_terms.items() if v}}
         desc = re.sub(r"\s+", " ", f.get("promotiondescription", "")).strip()
-        min_qty = max(1, int(num(f.get("minqty"), 1) or 1))
-        dp = num(f.get("discountedprice"))
-        rate = num(f.get("discountrate"))
+        min_qty = num(terms.get("minqty"), 1) or 1
+        dp = num(terms.get("discountedprice"))
+        rate = num(terms.get("discountrate"))
         restricted = (
-            f.get("additionaliscoupon") == "1"
-            or (num(f.get("additionalminbasketamount"), 0) or 0) > 0
-            or f.get("additionalistotal") == "1"
+            terms.get("additionaliscoupon") == "1"
+            or (num(terms.get("additionalminbasketamount"), 0) or 0) > 0
+            or terms.get("additionalistotal") == "1"
+            or min_purchase > 0
             or gift
         )
         club = 0 if not clubs or clubs <= {"0"} else 1
-        promo = {"t": desc[:120], "e": end, "q": min_qty, "c": club}
+        promo = {"t": desc[:120], "e": end, "q": 1, "c": club}
         if restricted:
             promo["x"] = 1
-        plus = PLUS_RE.search(desc)
-        bundle = BUNDLE_RE.search(desc)
-        if plus and not dp:
-            a, b = int(plus.group(1)), int(plus.group(2))
-            promo.update(k="plus", q=a + b, v=a)  # buy a+b, pay for a
-        elif dp and dp > 0:
-            if bundle and abs(float(bundle.group(2)) - dp) < 0.01 and int(bundle.group(1)) > 1:
-                promo.update(k="bundle", q=int(bundle.group(1)), v=round(dp, 2))
-            else:
-                promo.update(k="unit_or_bundle", v=round(dp, 2))  # resolved on the client against the price
-        elif rate and rate > 0:
-            pct = rate / 100 if rate > 100 else rate
-            if 0 < pct < 100:
-                promo.update(k="pct", v=round(pct, 2))
+        if not float(min_qty).is_integer():  # weighed promotions ("2 ק\"ג ב-60") are shown, not computed
+            promo["k"] = "info"
+        elif dp is not None and dp > 0:
+            promo.update(k="bundle", q=int(min_qty), v=round(dp, 2))
+        elif rate and 0 < rate < 100 and terms.get("rewardtype") not in ("10",):
+            promo.update(k="pct", q=int(min_qty), v=round(rate, 2))
         else:
-            promo["k"] = "info"
-        if len(codes) > 400:  # store-wide promos are information only
-            promo["k"] = "info"
-            codes = codes[:0]
+            plus = PLUS_RE.search(desc)
+            bundle = BUNDLE_RE.search(desc)
+            pct = PCT_RE.search(desc)
+            if plus:
+                a, b = int(plus.group(1)), int(plus.group(2))
+                promo.update(k="plus", q=a + b, v=a)
+            elif bundle and int(bundle.group(1)) >= 1:
+                promo.update(k="bundle", q=int(bundle.group(1)), v=float(bundle.group(2)))
+            elif pct and 0 < float(pct.group(1)) < 100:
+                promo.update(k="pct", v=float(pct.group(1)))
+            else:
+                promo["k"] = "info"
+        if len(set(codes)) > 400:  # store-wide promotions are information only
+            continue
         promos[pid] = promo
         for c in set(codes):
             items[c].append(pid)
@@ -376,7 +397,8 @@ def build(dumps, out, geocache_path):
         cat_rows.append([code, p["name"], p["brand"], size, amount, base, categorize(p["name"], p["brand"]),
                          sorted(product_chains[code]), 1 if p["w"] else 0])
     # products sold by more chains first, then by name
-    cat_rows.sort(key=lambda r: (-len(r[7]), r[1]))
+    order = {c["id"]: i for i, c in enumerate(CATEGORIES)}
+    cat_rows.sort(key=lambda r: (-len(r[7]), order.get(r[6], 99), r[1]))
 
     all_chains = {k: {"name": v[1], "color": v[2]} for k, v in CHAINS.items()}
     for parent, splits in SUBCHAIN_SPLITS.items():
