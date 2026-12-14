@@ -1,0 +1,21 @@
+# סל חכם
+
+אתר להשוואת מחירי סל קניות בין רשתות השיווק: שופרסל (כולל יש בשכונה / יש חסד), רמי לוי, ויקטורי, חצי חינם, קרפור, אושר עד, טיב טעם ויוחננוף.
+
+## איך זה עובד
+- כל בוקר (05:15) GitHub Actions מריץ את `.github/workflows/daily.yml`:
+  1. `collector/collect.py` מוריד את קבצי השקיפות (Stores, PriceFull, PromoFull) של כל רשת, בעזרת הספרייה הפתוחה [il-supermarket-scraper](https://pypi.org/project/il-supermarket-scraper/).
+  2. `collector/geocode.py` מוצא מיקום לכל סניף חדש (OpenStreetMap), ושומר ב-`collector/geocache.json`.
+  3. `collector/build.py` הופך את הקבצים לקבצי JSON קטנים ב-`site/data`.
+  4. התיקייה `site/` מתפרסמת ל-GitHub Pages.
+- האתר עצמו (`site/`) הוא HTML/CSS/JS בלי שרת: הסלים נשמרים בדפדפן, והחישוב (סופר אחד או פיצול לשני סניפים קרובים) נעשה בדפדפן.
+
+## הרצה ידנית
+Actions ← daily-prices ← Run workflow (אפשר לבחור רשתות מסוימות).
+
+## בדיקה מקומית בלי אינטרנט לרשתות
+```
+python tests/make_fixtures.py /tmp/dumps_test     # נתונים מזויפים, רק לבדיקה
+python collector/build.py --dumps /tmp/dumps_test --out site/data
+python -m http.server -d site 8000
+```
