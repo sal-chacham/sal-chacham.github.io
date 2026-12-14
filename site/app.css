@@ -176,7 +176,8 @@ label.lbl{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
 .result.best .rank{background:var(--green);color:#fff}
 .result-h .who{flex:1;min-width:0}
 .result-h .who b{color:var(--dark);font-size:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.result-h .who > span{font-size:13px;color:var(--muted)}
+.result-h .who > span{font-size:13px;color:var(--muted);display:block}
+.result-h .who > span.miss{color:var(--warning-ink);font-size:12.5px}
 .result-h .tot{text-align:left}
 .result-h .tot b{font-size:24px;font-weight:800;color:var(--dark);display:block;line-height:1.1}
 .result-h .tot span{font-size:12.5px;color:var(--muted)}

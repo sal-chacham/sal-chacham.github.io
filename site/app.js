@@ -449,9 +449,10 @@ function resultCard(res, rank, bestTotal) {
   const diff = rank > 1 && bestTotal != null ? res.total - bestTotal : 0;
   return `<div class="result ${rank === 1 ? "best" : ""}">
     <div class="result-h" data-action="toggle"><span class="rank">${rank}</span>
-      <div class="who"><b>${chainDot(s.c)} ${esc(chainName(s.c))} · ${esc(s.n)} ${rank === 1 ? '<span class="tag-best">הכי משתלם</span>' : ""}${res.saved > 0 ? `<span class="tag-save">חוסכים ${ils(res.saved)} במבצעים</span>` : ""}</b>
-      <span>${esc(s.a)}${s.city ? ", " + esc(s.city) : ""} · מחירון ${fmtDate(s.d)}${res.missing ? ` · חסרים ${res.missing} מוצרים` : ""}</span></div>
-      <div class="tot"><b>${ils(res.total)}</b><span>${rank > 1 && diff > 0 ? `+${ils(diff)} מהזול` : res.missing ? "סכום חלקי" : "לכל הסל"}</span></div></div>
+      <div class="who"><b>${chainDot(s.c)} ${esc(chainName(s.c))} · ${esc(s.n)} ${rank === 1 && !res.missing ? '<span class="tag-best">הכי משתלם</span>' : ""}${res.saved > 0 ? `<span class="tag-save">חוסכים ${ils(res.saved)} במבצעים</span>` : ""}</b>
+      <span>${esc(s.a)}${s.city ? ", " + esc(s.city) : ""} · מחירון ${fmtDate(s.d)}</span>
+      ${res.missing ? `<span class="miss">חסר כאן: ${esc(res.lines.filter(l => l.missing).map(l => pretty(S.byCode.get(l.code)?.[1] || l.code)).join(", "))}</span>` : ""}</div>
+      <div class="tot"><b>${ils(res.total)}</b><span>${res.missing ? `בלי ${res.missing} מוצרים` : rank > 1 && diff > 0 ? `+${ils(diff)} מהזול` : "לכל הסל"}</span></div></div>
     <div class="lines" hidden>${linesHtml(res.lines)}</div></div>`;
 }
 function linesHtml(lines) {
@@ -495,15 +496,17 @@ function drawCompare() {
   const fullRes = results.filter(r => !r.missing).sort((a, b) => a.total - b.total);
   const partial = results.filter(r => r.missing).sort((a, b) => a.missing - b.missing || a.total - b.total);
   const best = fullRes[0], worst = fullRes[fullRes.length - 1];
-  // cheapest branch per chain
+  // per chain, its best branch: fewest missing products first, then the lowest total
+  const ranked = results.filter(r => r.lines.some(l => !l.missing))
+    .sort((a, b) => a.missing - b.missing || a.total - b.total);
   const perChain = new Map();
-  for (const r of fullRes) if (!perChain.has(r.store.c)) perChain.set(r.store.c, r);
-
+  for (const r of ranked) if (!perChain.has(r.store.c)) perChain.set(r.store.c, r);
   let body = "";
   if (S.mode === "single") {
     const chainRows = [...perChain.values()];
-    body = `<h3 style="margin-top:20px">הסניף הזול בכל רשת</h3>
-      ${chainRows.map((r, i) => resultCard(r, i + 1, best?.total)).join("") || `<div class="alert"><b>${icon("info")} אין סניף שמוכר את כל הסל</b>אפשר לנסות פיצול לשני סניפים, להוסיף ערים, או להחליף מוצר חסר בדומה לו.</div>`}
+    body = `<h3 style="margin-top:20px">הסניף הכי משתלם בכל רשת</h3>
+      ${!best && chainRows.length ? `<div class="alert"><b>${icon("info")} אף סניף לא מוכר את כל המוצרים בסל</b>הסניפים מסודרים לפי כמה מוצרים חסרים בהם, ואז לפי מחיר. כדאי לנסות "פיצול ל-2 סניפים", או להחליף את המוצר החסר במוצר דומה.</div>` : ""}
+      ${chainRows.map((r, i) => resultCard(r, i + 1, best?.total)).join("") || `<div class="alert"><b>${icon("info")} לא נמצאו מחירים לסל בסניפים שבחרתם</b></div>`}
       ${partial.length ? `<details class="result" style="padding:14px 18px"><summary><b>${partial.length} סניפים שחסרים בהם מוצרים</b> <span class="small muted">(הסכום בהם חלקי)</span></summary>${partial.slice(0, 30).map((r, i) => resultCard(r, fullRes.length + i + 1, null)).join("")}</details>` : ""}`;
   } else {
     const all = results.filter(r => r.lines.some(l => !l.missing));
