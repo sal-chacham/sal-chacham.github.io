@@ -56,7 +56,9 @@ async function loadBase() {
   if (S.chains) S.chains = S.chains.filter(c => meta.chains[c]);
 }
 // product photos by barcode (Open Food Facts); a card without one keeps its category icon
+const SHOW_PHOTOS = false; // Open Food Facts photos turned off: quality too uneven
 async function loadImages() {
+  if (!SHOW_PHOTOS) return;
   if (!loadImages.p) loadImages.p = getJSON("data/img.json").then(j => { S.img = j; }).catch(() => { S.img = { img: {} }; });
   return loadImages.p;
 }
