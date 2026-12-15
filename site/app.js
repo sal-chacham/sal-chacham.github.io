@@ -369,31 +369,122 @@ function subChips(av) {
     return n ? `<button data-action="sub" data-sub="${esc(label)}" class="${S.sub === label ? "on" : ""}">${esc(label)} <small>${n.toLocaleString("he-IL")}</small></button>` : "";
   }).join("");
 }
-// search: ignore quotes and gershayim (קוטג' = קוטג), dots and dashes are spaces (גב.לבנה),
-// a word ending in ה also matches its construct form in ת (גבינה = גבינת), plus common shop abbreviations
-const normQ = t => " " + String(t || "").toLowerCase().replace(/['"`׳״]/g, "").replace(/[.\-_/\\,+()*]/g, " ").replace(/(\d)(?=[א-ת])/g, "$1 ").replace(/([א-ת])(?=\d)/g, "$1 ").replace(/\s+/g, " ") + " ";
-const ABBR = { "גבינה": [" גב "], "גבינת": [" גב "], "שוקולד": [" שוק "], "תפוחי אדמה": [" תפא "], "בקבוק": [" בקב "], "יחידות": [" יח "] };
-function wordVariants(w) {
-  const v = [w];
-  if (/ה$/.test(w) && w.length > 2) v.push(w.slice(0, -1) + "ת");
-  if (/ת$/.test(w) && w.length > 2) v.push(w.slice(0, -1) + "ה");
-  return v.concat(ABBR[w] || []);
+// ------------------------------------------------------------------ product search: Hebrew-aware matching and ranking
+const SEARCH_ABBR = {
+  "גבינה": ["גב", "גבי"], "גבינת": ["גב"], "שוקולד": ["שוק", "שוקו"], "יחידות": ["יח"], "ליטר": ["ל", "ליט"],
+  "גרם": ["ג", "גר"], "קילו": ["ק", "קג", "קילוגרם"], "מארז": ["מארז", "מאר"], "אורגני": ["אורג"], "בטעם": ["בט"],
+  "תפוחי": ["תפו"], "תפוא": ["תפוחי"], "משקה": ["מש"], "מעדן": ["מע"], "טבעי": ["טבע"], "מוקפא": ["מוק", "קפוא"],
+  "קפוא": ["מוקפא", "מוקפאים", "קפואים"], "פרוס": ["פרוסה", "פרוסות", "פרוס"], "חלבי": ["חלב"],
+};
+// a word the shopper types, and the words shops use for the same product
+const SEARCH_SYN = {
+  "קולה": ["קוקה", "קולה", "פפסי"], "טישו": ["טישו", "ממחטות", "ממחטה"], "ממחטות": ["טישו"],
+  "נייר": ["נייר", "טואלט"], "סבון": ["סבון", "תחליב"], "שמפו": ["שמפו", "שמפ"], "מרכך": ["מרכך"],
+  "חיתולים": ["חיתולים", "חיתול", "האגיס", "פמפרס", "טיטולים"], "חיתול": ["חיתולים", "האגיס", "פמפרס"],
+  "מטרנה": ["מטרנה", "סימילאק", "נוטרילון"], "ציפס": ["ציפס", "צ'יפס", "תפוציפס"], "גלידה": ["גלידה", "גלידת", "ארטיק", "שלגון"],
+  "נקניקיות": ["נקניקיות", "נקניקייה", "נקניקיה"], "שניצל": ["שניצל", "שניצלונים"], "פיתה": ["פיתה", "פיתות"],
+  "יוגורט": ["יוגורט", "יופלה", "דנונה", "יוגו"], "מים": ["מים", "נביעות", "עדן"], "סודה": ["סודה", "מוגז"],
+  "קפה": ["קפה", "נס", "נסקפה", "אספרסו", "טורקי"], "תה": ["תה", "חליטה", "ויסוצקי"], "קטשופ": ["קטשופ", "קטשאפ"],
+  "מיונז": ["מיונז", "מיונית"], "אורז": ["אורז"], "פסטה": ["פסטה", "ספגטי", "פנה", "פוזילי", "מקרוני"],
+  "חזה": ["חזה"], "עוף": ["עוף", "פרגית", "פרגיות", "שוקיים"], "בשר": ["בשר", "בקר", "טחון"], "דג": ["דג", "דגים", "סלמון", "אמנון", "טונה"],
+  "אקונומיקה": ["אקונומיקה", "סנו"], "קורנפלקס": ["קורנפלקס", "פתיתי", "דגני"], "דגני": ["דגני", "קורנפלקס", "כריות"],
+  "בירה": ["בירה", "גולדסטאר", "קרלסברג", "הייניקן", "טובורג"], "יין": ["יין", "יינות"],
+  "לחמניות": ["לחמניות", "לחמניה", "לחמנייה"], "חתול": ["חתול", "חתולים", "קאט", "פריסקיז", "וויסקס"], "חתולים": ["חתול", "קאט", "פריסקיז", "וויסקס"],
+  "כלב": ["כלב", "כלבים", "דוג", "פדיגרי"], "כלבים": ["כלב", "דוג", "פדיגרי"], "סויה": ["סויה"], "לחם": ["לחם", "לחמי"], "חלה": ["חלה", "חלות"],
+};
+const sNorm = t => (" " + String(t || "").toLowerCase()
+  .replace(/['"`׳״]/g, "")
+  .replace(/[.\-_/\\,+()*%:;!?&]/g, " ")
+  .replace(/(\d)(?=[א-תa-z])/g, "$1 ").replace(/([א-תa-z])(?=\d)/g, "$1 ")
+  .replace(/יי/g, "י").replace(/וו/g, "ו")
+  .replace(/ך/g, "כ").replace(/ם/g, "מ").replace(/ן/g, "נ").replace(/ף/g, "פ").replace(/ץ/g, "צ")
+  .replace(/\s+/g, " ") + " ");
+// singular and plural, construct form, and the form without the final letter
+function sForms(w) {
+  const f = new Set([w]);
+  const add = x => { if (x && x.length >= 2) f.add(x); };
+  if (w.length >= 4 && /ימ$/.test(w)) { const b = w.slice(0, -2); if (b.length >= 3) add(b); add(b + "ה"); add(b + "ת"); add(b + "י"); }
+  if (w.length >= 4 && /ות$/.test(w)) { const b = w.slice(0, -2); if (b.length >= 3) add(b); add(b + "ה"); add(b + "ת"); add(b + "ית"); }
+  if (w.length >= 3 && /ה$/.test(w)) { const b = w.slice(0, -1); add(b + "ת"); add(b + "ות"); add(b + "ימ"); if (b.length >= 4) add(b); }
+  if (w.length >= 3 && /ת$/.test(w)) { const b = w.slice(0, -1); add(b + "ה"); if (b.length >= 4) add(b); }
+  if (w.length >= 3 && /י$/.test(w)) { const b = w.slice(0, -1); add(b + "ימ"); if (b.length >= 4) add(b); }
+  return [...f];
 }
+const normMap = m => Object.fromEntries(Object.entries(m).map(([k, v]) => [sNorm(k).trim(), v]));
+const SYN_N = normMap(SEARCH_SYN), ABBR_N = normMap(SEARCH_ABBR);
+// words that describe rather than name a product: they help the ranking but are not required
+const SOFT = new Set(["אוכל", "מזונ", "מזון", "של", "עמ", "עם", "טעמ", "בטעמ", "ל", "ב", "ו", "את", "עבור", "בשביל", "גדול", "קטנ"].map(w => sNorm(w).trim()));
+function sTerms(q) {
+  const words = sNorm(q).trim().split(" ").filter(Boolean);
+  const hard = words.filter(w => !SOFT.has(w));
+  return words.map(w => {
+    const forms = sForms(w);
+    // a typed prefix letter (לחתולים, והלחם): also try the word without it
+    const bare = /^[והבלמש]/.test(w) && w.length >= 5 && !sVocab().has(w) ? w.slice(1) : "";
+    if (bare) for (const x of sForms(bare)) if (!forms.includes(x)) forms.push(x);
+    const syn = [...(SYN_N[w] || []), ...(bare && SYN_N[bare] || [])].map(x => sNorm(x).trim().split(" ")[0]);
+    const abbr = (ABBR_N[w] || []).map(x => sNorm(x).trim());
+    return { w, forms, syn, abbr, num: /^\d+$/.test(w), soft: hard.length > 0 && SOFT.has(w) };
+  });
+}
+// every word that appears in a product name, to tell a typed prefix letter from a word that starts with that letter
+function sVocab() {
+  if (sVocab.v) return sVocab.v;
+  const v = new Set();
+  for (const r of S.catalog.products) for (const t of (r.__h || (r.__h = sNorm(r[1]))).trim().split(" ")) v.add(t);
+  return (sVocab.v = v);
+}
+const PREF = ["", "ו", "ה", "ב", "ל", "מ", "ש", "וה", "וב", "ול", "ומ", "שה", "מה", "לה", "בה"];
+// how well one typed word fits a product's words: 0 = not at all
+function sScore(t, toks, hay) {
+  let best = 0;
+  for (const tok of toks) {
+    for (const f of t.forms) {
+      if (tok === f) { best = Math.max(best, 10); continue; }
+      if (t.num) continue;
+      if (tok.startsWith(f) && f.length >= 2) best = Math.max(best, f === t.w ? 7 : 6);
+      else if (f.length >= 3) for (const p of PREF) if (p && tok.startsWith(p + f)) { best = Math.max(best, 5); break; }
+    }
+    for (const s of t.syn) if (tok.startsWith(s)) best = Math.max(best, 5);
+    for (const a of t.abbr) if (tok === a) best = Math.max(best, 5);
+  }
+  if (!best && !t.num && t.w.length >= 3 && hay.includes(t.w)) best = 2;
+  if (!best && t.num && hay.includes(" " + t.w)) best = 4;
+  return best;
+}
+function searchRows(rows, q) {
+  const terms = sTerms(q);
+  if (!terms.length) return rows;
+  const out = [];
+  rows.forEach((r, i) => {
+    const hay = r.__h || (r.__h = sNorm(r[1])), bhay = r.__b || (r.__b = sNorm(r[2]));
+    if (terms.length === 1 && /^\d{5,}$/.test(terms[0].w)) { if (String(r[0]).includes(terms[0].w)) out.push([r, 100, i]); return; }
+    const toks = hay.trim().split(" "), btoks = bhay.trim().split(" ");
+    let total = 0;
+    for (const t of terms) {
+      const s = Math.max(sScore(t, toks, hay), sScore(t, btoks, bhay) * 0.8);
+      if (!s && !t.soft) return;
+      total += s;
+    }
+    const first = toks[0] || "";
+    if (terms[0].forms.some(f => first === f || first.startsWith(f))) total += 6;
+    if (terms.length > 1 && hay.includes(" " + terms.map(t => t.w).join(" "))) total += 5;
+    total += Math.min(r[7].length, 8) * 0.6 - toks.length * 0.15;
+    out.push([r, total, i]);
+  });
+  out.sort((a, b) => b[1] - a[1] || a[2] - b[2]);
+  return out.map(x => x[0]);
+}
+
 function filtered(av, noSub) {
-  const words = normQ(S.q).trim().split(" ").filter(Boolean);
+  const words = S.q.trim() ? [S.q.trim()] : [];
   let rows = S.catalog.products.filter(r => av.has(r[0]));
   // a search looks in every category, so a word typed while browsing one category still finds the product
   if (S.cat !== "all" && !words.length) rows = rows.filter(r => r[6] === S.cat);
   if (S.quick === "promo") rows = rows.filter(r => av.get(r[0]).promoStores);
   const sub = !words.length && SUBS[S.cat]?.[S.sub];
   if (sub && !noSub) rows = rows.filter(r => subRe(sub).test(r[1]));
-  if (words.length) {
-    const vs = words.map(wordVariants);
-    rows = rows.filter(r => {
-      const hay = normQ(r[1] + " " + r[2]) + r[0];
-      return vs.every(v => v.some(x => hay.includes(x)));
-    });
-  }
+  if (words.length) rows = searchRows(rows, S.q);
   if (S.sort === "price") rows = rows.slice().sort((a, b) => av.get(a[0]).min - av.get(b[0]).min);
   if (S.sort === "name") rows = rows.slice().sort((a, b) => a[1].localeCompare(b[1], "he"));
   return rows;
