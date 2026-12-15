@@ -390,7 +390,7 @@ const SEARCH_SYN = {
   "אקונומיקה": ["אקונומיקה", "סנו"], "קורנפלקס": ["קורנפלקס", "פתיתי", "דגני"], "דגני": ["דגני", "קורנפלקס", "כריות"],
   "בירה": ["בירה", "גולדסטאר", "קרלסברג", "הייניקן", "טובורג"], "יין": ["יין", "יינות"],
   "לחמניות": ["לחמניות", "לחמניה", "לחמנייה"], "חתול": ["חתול", "חתולים", "קאט", "פריסקיז", "וויסקס"], "חתולים": ["חתול", "קאט", "פריסקיז", "וויסקס"],
-  "כלב": ["כלב", "כלבים", "דוג", "פדיגרי"], "כלבים": ["כלב", "דוג", "פדיגרי"], "סויה": ["סויה"], "לחם": ["לחם", "לחמי"], "חלה": ["חלה", "חלות"],
+  "אוכל": ["מזון", "אוכל", "שימורי"], "כלב": ["כלב", "כלבים", "דוג", "פדיגרי"], "כלבים": ["כלב", "דוג", "פדיגרי"], "סויה": ["סויה"], "לחם": ["לחם", "לחמי"], "חלה": ["חלה", "חלות"],
 };
 const sNorm = t => (" " + String(t || "").toLowerCase()
   .replace(/['"`׳״]/g, "")
@@ -419,20 +419,13 @@ function sTerms(q) {
   const hard = words.filter(w => !SOFT.has(w));
   return words.map(w => {
     const forms = sForms(w);
-    // a typed prefix letter (לחתולים, והלחם): also try the word without it
-    const bare = /^[והבלמש]/.test(w) && w.length >= 5 && !sVocab().has(w) ? w.slice(1) : "";
-    if (bare) for (const x of sForms(bare)) if (!forms.includes(x)) forms.push(x);
+    // a typed prefix letter (לחתולים, והלחם): the word without it counts too, a little less
+    const bare = /^[והבלמש]/.test(w) && w.length >= 5 ? w.slice(1) : "";
+    const bareForms = bare ? sForms(bare).filter(x => !forms.includes(x)) : [];
     const syn = [...(SYN_N[w] || []), ...(bare && SYN_N[bare] || [])].map(x => sNorm(x).trim().split(" ")[0]);
     const abbr = (ABBR_N[w] || []).map(x => sNorm(x).trim());
-    return { w, forms, syn, abbr, num: /^\d+$/.test(w), soft: hard.length > 0 && SOFT.has(w) };
+    return { w, forms, bareForms, syn, abbr, num: /^\d+$/.test(w), soft: hard.length > 0 && SOFT.has(w) };
   });
-}
-// every word that appears in a product name, to tell a typed prefix letter from a word that starts with that letter
-function sVocab() {
-  if (sVocab.v) return sVocab.v;
-  const v = new Set();
-  for (const r of S.catalog.products) for (const t of (r.__h || (r.__h = sNorm(r[1]))).trim().split(" ")) v.add(t);
-  return (sVocab.v = v);
 }
 const PREF = ["", "ו", "ה", "ב", "ל", "מ", "ש", "וה", "וב", "ול", "ומ", "שה", "מה", "לה", "בה"];
 // how well one typed word fits a product's words: 0 = not at all
@@ -445,6 +438,7 @@ function sScore(t, toks, hay) {
       if (tok.startsWith(f) && f.length >= 2) best = Math.max(best, f === t.w ? 7 : 6);
       else if (f.length >= 3) for (const p of PREF) if (p && tok.startsWith(p + f)) { best = Math.max(best, 5); break; }
     }
+    for (const f of t.bareForms) if (tok === f) best = Math.max(best, 6); else if (f.length >= 4 && tok.startsWith(f)) best = Math.max(best, 4);
     for (const s of t.syn) if (tok.startsWith(s)) best = Math.max(best, 5);
     for (const a of t.abbr) if (tok === a) best = Math.max(best, 5);
   }
