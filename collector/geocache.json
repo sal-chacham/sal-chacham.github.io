@@ -5813,6 +5813,12 @@
 "lat": 31.24574,
 "lon": 34.79252
 },
+"tivtaam||גדרה": {
+"city": "גדרה",
+"exact": false,
+"lat": 31.81177,
+"lon": 34.78039
+},
 "tivtaam||חיפה": {
 "city": "חיפה",
 "exact": false,
